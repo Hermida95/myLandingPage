@@ -665,10 +665,15 @@ function initTrainingFact() {
   const btn = document.getElementById('trainingFactBtn');
   const bubble = document.getElementById('trainingFact');
   if (!btn || !bubble) return;
+  const SEEN_KEY = 'trainingFactSeen';
+  try { if (localStorage.getItem(SEEN_KEY)) btn.classList.add('is-seen'); } catch (e) { /* sin storage: sigue parpadeando */ }
   const setOpen = (open) => {
     btn.setAttribute('aria-expanded', String(open));
     bubble.hidden = !open;
-    if (open) btn.classList.add('is-seen');
+    if (open) {
+      btn.classList.add('is-seen');
+      try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* ignorar */ }
+    }
   };
   btn.addEventListener('click', (e) => {
     e.stopPropagation();

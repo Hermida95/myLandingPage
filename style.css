@@ -2305,9 +2305,34 @@ section[id] {
   animation: factPulse 2s ease-out infinite;
 }
 
+.fact-btn:not(.is-seen) {
+  animation: factBlink 1.4s ease-in-out infinite;
+}
+
 .fact-btn.is-seen::before {
   animation: none;
   opacity: 0;
+}
+
+@keyframes factBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* Icono: bocadillo con "?" encima */
+.fact-btn .fa-comment {
+  font-size: 1.2rem;
+}
+
+.fact-q {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
 }
 
 @keyframes factPulse {
@@ -2422,8 +2447,9 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .fact-btn,
   .fact-btn::before,
   .fact-bubble {
-    animation: none;
+    animation: none !important;
   }
 }
