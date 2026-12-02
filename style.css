@@ -1952,3 +1952,284 @@ details.project-row .project-tech i[class*="fa-"] {
 @media (prefers-reduced-motion: reduce) {
   .hero-dots { opacity: 0.6; }
 }
+
+/* =========================================================
+   16. FORMACIÓN EN IA PARA EMPRESAS (#formacion, ES/EN/FR)
+   Usa los tokens del tema (claro/oscuro), a diferencia de
+   Servicios, que es una franja oscura fija.
+   ========================================================= */
+.training .container {
+  max-width: 1000px;
+}
+
+.training-title {
+  margin-bottom: 1.5rem;
+  max-width: 22ch;
+}
+
+.training-lead {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 62ch;
+  margin-bottom: 1.25rem;
+}
+
+.training-langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin-bottom: 3.5rem;
+}
+
+.training-langs i {
+  color: var(--accent);
+}
+
+.training-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 860px) {
+  .training-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+.training-block + .training-block {
+  margin-top: 2.25rem;
+}
+
+.training-subtitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.training-block p {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.training-format {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.training-format li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-muted);
+}
+
+.training-format i {
+  color: var(--accent);
+  width: 1.1rem;
+  text-align: center;
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+}
+
+.training-syllabus {
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.training-modules {
+  list-style: none;
+  counter-reset: module;
+  display: grid;
+  gap: 0;
+}
+
+.training-modules li {
+  counter-increment: module;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  padding: 1rem 0;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.training-modules li + li {
+  border-top: 1px solid var(--border-color);
+}
+
+.training-modules li::before {
+  content: counter(module, decimal-leading-zero);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.training-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .training-footer .btn {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+.training-proof {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 70ch;
+  margin: 0;
+}
+
+/* =========================================================
+   17. PRUEBA SOCIAL (#confianza, solo ES)
+   Cada <li> lleva un hueco .trust-mark listo para un logo.
+   ========================================================= */
+.trust {
+  padding: 4.5rem 0;
+}
+
+.trust .container {
+  max-width: 1000px;
+}
+
+.trust-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+.trust-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 3rem;
+}
+
+@media (min-width: 720px) {
+  .trust-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.trust-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--accent);
+}
+
+.trust-item a,
+.service-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.service-body a {
+  color: #60a5fa;
+}
+
+/* Grupo "Proyectos para clientes" (solo ES) */
+.project-group {
+  margin-bottom: 3rem;
+}
+
+.projects-list-pure > .project-group:first-child > .project-group-title:first-child {
+  margin-top: 0;
+}
+
+/* Anclas: que el título no quede bajo la cabecera fija */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* =========================================================
+   18. NAV EN MÓVIL: fila de enlaces con scroll horizontal
+   (solo CSS). Antes el menú desaparecía por debajo de 768px.
+   ========================================================= */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 0.85rem;
+    row-gap: 0.25rem;
+  }
+
+  .nav-links {
+    display: flex;
+    order: 3;
+    width: 100%;
+    gap: 1.25rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0.35rem 0 0.75rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* Logo + acciones en una sola fila; los enlaces van debajo */
+  .navbar .logo {
+    font-size: 1.5rem;
+  }
+
+  .nav-actions {
+    gap: 0.85rem;
+  }
+
+  .lang-option {
+    font-size: 0.85rem;
+  }
+
+  .nav-actions .btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 120px;
+  }
+}
