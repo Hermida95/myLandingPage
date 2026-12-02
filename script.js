@@ -57,6 +57,10 @@ const translations = {
     "training.m4": "AI for meetings, presentations and teamwork",
     "training.m5": "Your own use cases, combining documents and tools, an introduction to AI agents, and governance",
     "training.proof": "Already delivered to an analytical laboratory, healthcare and veterinary clinics, a law firm, a pet crematorium and other businesses. IT consultancies trust me to train their clients.",
+    "training.fact.btn": "How much time does AI save?",
+    "training.fact.title": "How much time does AI save?",
+    "training.fact.text": "Professionals who use AI at work spend up to <strong>40% less time</strong> on writing tasks and save an average of <strong>26 minutes a day</strong>.",
+    "training.fact.close": "This training shows your team how to get those savings in their real work.",
     "training.cta": "Request a programme for your team",
     "projects.title": "Projects<span class=\"dot\">.</span>",
     "projects.eco.title": "Own ecosystem",
@@ -144,6 +148,10 @@ const translations = {
     "training.m4": "L'IA pour les réunions, les présentations et le travail en équipe",
     "training.m5": "Vos cas concrets, combinaison de documents et d'outils, introduction aux agents IA et gouvernance",
     "training.proof": "Formation déjà dispensée à un laboratoire d'analyses, à des cliniques médicales et vétérinaires, à une étude d'avocats, à un crématorium pour animaux et à d'autres entreprises. Des sociétés de conseil IT me confient la formation de leurs clients.",
+    "training.fact.btn": "Combien de temps l'IA fait-elle gagner&nbsp;?",
+    "training.fact.title": "Combien de temps l'IA fait-elle gagner&nbsp;?",
+    "training.fact.text": "Les professionnels qui utilisent l'IA dans leur travail passent jusqu'à <strong>40&nbsp;% de temps en moins</strong> sur les tâches de rédaction et gagnent en moyenne <strong>26 minutes par jour</strong>.",
+    "training.fact.close": "Cette formation apprend à votre équipe à obtenir ce gain dans son travail réel.",
     "training.cta": "Demandez un programme pour votre équipe",
     "projects.title": "Projets<span class=\"dot\">.</span>",
     "projects.eco.title": "Écosystème propre",
@@ -230,6 +238,10 @@ const translations = {
     "training.m4": "IA para reuniones, presentaciones y trabajo en equipo",
     "training.m5": "Casos reales de tu empresa, combinación de documentos y herramientas, introducción a los agentes de IA y gobernanza",
     "training.proof": "Formación ya impartida a un laboratorio de análisis, clínicas sanitarias y veterinarias, un despacho de abogados, un crematorio de animales y otros negocios. Consultoras IT confían en mí para formar a sus clientes.",
+    "training.fact.btn": "¿Cuánto tiempo ahorra la IA?",
+    "training.fact.title": "¿Cuánto tiempo ahorra la IA?",
+    "training.fact.text": "Los profesionales que usan IA en su trabajo tardan hasta un <strong>40% menos</strong> en tareas de redacción y ahorran de media <strong>26 minutos al día</strong>.",
+    "training.fact.close": "Con esta formación, tu equipo aprende a conseguir ese ahorro en su trabajo real.",
     "training.cta": "Pide un programa para tu equipo",
     "projects.title": "Proyectos<span class=\"dot\">.</span>",
     "projects.eco.title": "Ecosistema propio",
@@ -646,3 +658,28 @@ function initHero() {
   requestAnimationFrame(frame);
 }
 document.addEventListener('DOMContentLoaded', initHero);
+
+
+/* Globo "¿Cuánto tiempo ahorra la IA?" en la sección de Formación */
+function initTrainingFact() {
+  const btn = document.getElementById('trainingFactBtn');
+  const bubble = document.getElementById('trainingFact');
+  if (!btn || !bubble) return;
+  const setOpen = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    bubble.hidden = !open;
+    if (open) btn.classList.add('is-seen');
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(bubble.hidden);
+  });
+  bubble.querySelector('.fact-close').addEventListener('click', () => { setOpen(false); btn.focus(); });
+  document.addEventListener('click', (e) => {
+    if (!bubble.hidden && !bubble.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !bubble.hidden) { setOpen(false); btn.focus(); }
+  });
+}
+document.addEventListener('DOMContentLoaded', initTrainingFact);

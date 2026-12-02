@@ -2233,3 +2233,197 @@ section[id] {
     scroll-margin-top: 120px;
   }
 }
+
+/* =========================================================
+   19. GLOBO "¿CUÁNTO TIEMPO AHORRA LA IA?" (Formación)
+   Botón que late en la esquina del temario y abre un
+   bocadillo de cómic. Deja de latir cuando ya se ha abierto.
+   ========================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.training-syllabus {
+  position: relative;
+}
+
+.fact {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 5;
+}
+
+.fact-btn {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color var(--transition);
+}
+
+[data-theme="dark"] .fact-btn {
+  color: #0d0d0d;
+}
+
+.fact-btn:hover {
+  transform: scale(1.08);
+}
+
+.fact-btn:active {
+  transform: scale(0.96);
+}
+
+.fact-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fact-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--accent);
+  z-index: -1;
+  animation: factPulse 2s ease-out infinite;
+}
+
+.fact-btn.is-seen::before {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes factPulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.fact-bubble {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -0.5rem;
+  width: min(340px, calc(100vw - 3rem));
+  padding: 1.25rem;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  border: 2px solid var(--text-main);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--accent);
+  animation: factPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top right;
+}
+
+.fact-bubble[hidden] {
+  display: none;
+}
+
+/* Cola del bocadillo, apuntando al botón */
+.fact-bubble::before,
+.fact-bubble::after {
+  content: '';
+  position: absolute;
+  right: 1.15rem;
+  border-style: solid;
+}
+
+.fact-bubble::before {
+  top: -14px;
+  border-width: 0 12px 14px 12px;
+  border-color: transparent transparent var(--text-main) transparent;
+}
+
+.fact-bubble::after {
+  top: -10px;
+  right: calc(1.15rem + 3px);
+  border-width: 0 9px 11px 9px;
+  border-color: transparent transparent var(--bg-color) transparent;
+}
+
+@keyframes factPop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fact-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.fact-close:hover {
+  color: var(--text-main);
+}
+
+.fact-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  margin: 0 1.5rem 0.6rem 0;
+}
+
+.fact-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 0.6rem;
+}
+
+.fact-text strong {
+  color: var(--accent);
+}
+
+.fact-close-line {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+
+@media (max-width: 560px) {
+  .fact-bubble {
+    right: -1.25rem;
+  }
+
+  .fact-bubble::before {
+    right: 1.9rem;
+  }
+
+  .fact-bubble::after {
+    right: calc(1.9rem + 3px);
+  }
+}
+
+/* El título del temario no debe chocar con el botón */
+.training-syllabus .training-subtitle {
+  padding-right: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fact-btn::before,
+  .fact-bubble {
+    animation: none;
+  }
+}
