@@ -268,7 +268,7 @@ const translations = {
     "experience.e3.date": "6 años · hasta 2024",
     "experience.e3.desc": "Seis años en retail liderando equipos y operaciones de principio a fin. Trato directo con cliente, negociación de alto nivel y, sobre todo, conseguir que la gente adopte de verdad nuevas herramientas y procesos — la parte que decide si la tecnología aporta o se queda en un cajón.",
     "contact.title": "¿Hablamos?<span class=\"dot\">.</span>",
-    "contact.desc": "Cuéntame qué proceso te está costando tiempo o qué te gustaría automatizar. En una llamada corta vemos si tiene sentido — sin compromiso. ¿Prefieres contratarme como desarrollador? También estoy abierto a ello.",
+    "contact.desc": "Cuéntame qué proceso te está costando tiempo, qué te gustaría automatizar o qué formación necesita tu equipo. En una llamada corta vemos si tiene sentido — sin compromiso. ¿Prefieres contratarme como desarrollador? También estoy abierto a ello.",
     "contact.whatsapp": "Escríbeme por WhatsApp",
     "contact.btn": "Enviar un email",
     "footer.copy": "&copy; <span id=\"year\">2026</span> Miguel García Hermida"
