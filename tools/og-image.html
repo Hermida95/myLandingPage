@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Fuente de la imagen de previsualización (Open Graph): img/og.jpg, 1200×630.
+  Para regenerarla, desde la raíz del proyecto:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 \
+    --screenshot="$PWD/img/og.png" "file://$PWD/tools/og-image.html" \
+  && sips -s format jpeg -s formatOptions 85 img/og.png --out img/og.jpg && rm img/og.png
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>OG image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffffff; --text:#111111; --muted:#666666; --accent:#2563eb; --border:#e5e5e5; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1200px; height:630px; overflow:hidden; background:var(--bg); }
+  body { font-family:'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color:var(--text);
+         -webkit-font-smoothing:antialiased; display:grid; grid-template-columns:1fr 420px; }
+  .text { padding:64px 56px 56px 72px; display:flex; flex-direction:column; }
+  .brand { font-weight:800; font-size:30px; letter-spacing:-0.04em; }
+  .main { margin-top:auto; }
+  .eyebrow { font-weight:600; font-size:20px; color:var(--accent); letter-spacing:0.01em; margin-bottom:18px; }
+  h1 { font-weight:800; font-size:74px; line-height:1.0; letter-spacing:-0.045em; }
+  .dot { color:var(--accent); }
+  .sub { margin-top:26px; font-weight:500; font-size:27px; line-height:1.35; color:var(--muted); max-width:620px; }
+  .url { margin-top:auto; padding-top:30px; font-weight:600; font-size:20px; color:var(--text);
+         border-top:1px solid var(--border); }
+  .photo { position:relative; overflow:hidden; }
+  .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 72%; display:block; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand">MGH.</div>
+    <div class="main">
+      <p class="eyebrow">Formación y automatización con IA</p>
+      <h1>Miguel García<br>Hermida<span class="dot">.</span></h1>
+      <p class="sub">Formación en IA para equipos, asistentes de WhatsApp y automatizaciones a medida para negocios.</p>
+    </div>
+    <div class="url">mhermida.vercel.app</div>
+  </div>
+  <div class="photo"><img src="../img/hero/foto-5.jpg" alt=""></div>
+</body>
+</html>
