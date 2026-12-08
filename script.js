@@ -44,7 +44,7 @@ const translations = {
     "training.who.title": "Who it's for",
     "training.who.text": "Companies and organisations that already use AI tools, or are about to roll them out, and want their team to get real value from them.",
     "training.format.title": "Format",
-    "training.format.f1": "Live sessions on Microsoft Teams, in 2-hour blocks.",
+    "training.format.f1": "Live video sessions (Teams, Google Meet or whatever tool you use), in 2-hour blocks.",
     "training.format.f2": "Reference programme: 10 hours over 5 sessions.",
     "training.format.f3": "A hands-on exercise in every session, reviewed at the start of the next one.",
     "training.format.f4": "Every participant gets a PDF summary guide at the end.",
@@ -135,7 +135,7 @@ const translations = {
     "training.who.title": "Pour qui&nbsp;?",
     "training.who.text": "Pour les entreprises et organisations qui utilisent déjà des outils d'IA, ou qui s'apprêtent à les déployer, et qui veulent que leurs collaborateurs en tirent vraiment parti.",
     "training.format.title": "Format",
-    "training.format.f1": "Sessions en direct sur Microsoft Teams, par blocs de 2 heures.",
+    "training.format.f1": "Sessions en direct par visioconférence (Teams, Google Meet ou l'outil que vous utilisez), par blocs de 2 heures.",
     "training.format.f2": "Programme de référence&nbsp;: 10 heures réparties sur 5 sessions.",
     "training.format.f3": "Un exercice pratique à chaque session, corrigé au début de la suivante.",
     "training.format.f4": "Chaque participant reçoit un guide récapitulatif en PDF à la fin.",
@@ -200,20 +200,20 @@ const translations = {
     "nav.work": "Proyectos",
     "nav.cv": "CV",
     "nav.contact": "Contacto",
-    "hero.role": "Desarrollador de software",
-    "hero.chip1": "Python / FastAPI",
-    "hero.chip2": "IA aplicada",
-    "hero.chip3": "Enfoque de negocio",
+    "hero.role": "Formación en IA y&nbsp;automatización para empresas",
+    "hero.chip1": "Formación en IA",
+    "hero.chip2": "Automatizaciones",
+    "hero.chip3": "Software a medida",
     "hero.subtitle": "Desarrollador de software · Automatización e IA aplicada a negocios.",
-    "hero.desc": "Soy Miguel, desarrollador de software. Antes de programar trabajé seis años en retail, lideré equipos y tuve mi propio negocio, y por eso construyo pensando en el negocio y en quien lo va a usar. Hoy trabajo con <strong>Python e IA en producción</strong> y sigo creciendo hacia Cloud y DevOps (AWS SAA, Terraform).",
+    "hero.desc": "Ayudo a empresas y consultoras a sacar partido a la IA: <strong>formo a sus equipos</strong> y desarrollo <strong>automatizaciones y software a medida</strong>. Soy desarrollador de software y antes dirigí equipos durante seis años, así que hablo el idioma del negocio, no solo el del código.",
     "hero.whatsapp": "Escríbeme por WhatsApp",
     "about.title": "Sobre mí<span class=\"dot\">.</span>",
     "cv.subtitle": "Miguel Garcia Hermida · Desarrollador de software",
     "cv.desc": "Trayectoria, perfil técnico y CV descargable en español, inglés y francés.",
     "cv.profile.title": "Perfil técnico<span class=\"dot\">.</span>",
-    "about.p1": "Soy desarrollador de software y, antes de la tecnología, trabajé seis años en retail, lideré equipos y tuve mi propio negocio. Esa mezcla —saber construir de verdad y saber cómo funciona un negocio por dentro— es justo lo que hace que lo que entrego se use y dé resultados, en vez de quedarse en un cajón. He integrado <strong>IA en producción en fintech (Coinscrap)</strong>, así que me manejo con datos sensibles y con lo que de verdad importa a un negocio.",
+    "about.p1": "Soy desarrollador de software y, antes de la tecnología, trabajé seis años en retail, lideré equipos y tuve mi propio negocio. Esa mezcla (saber construir de verdad y saber cómo funciona un negocio por dentro) es lo que hace que lo que entrego se use y dé resultados, en vez de quedarse en un cajón. He llevado <strong>IA a producción</strong> en el sector financiero, así que me manejo bien con datos sensibles y procesos que no admiten errores.",
     "about.p2": "En lo técnico, mi núcleo es <strong>Python (FastAPI/Django)</strong>, con <strong>Node.js</strong> y <strong>TypeScript</strong> en el lado JavaScript. APIs REST, <strong>PostgreSQL / SQLAlchemy</strong>, y <strong>Docker</strong>. Integro <strong>LLM en flujos de producción</strong> —no en demos— con autenticación, tests automatizados (pytest) y buenas prácticas. Estoy ampliando perfil hacia Cloud/DevOps con la certificación <strong>AWS SAA</strong>, <strong>Terraform</strong> y <strong>Kubernetes</strong>.",
-    "about.p3": "<strong>Comunicación:</strong> con una formación en Filología de Lenguas Modernas, tengo un dominio profesional del <strong>inglés</strong> y el <strong>francés</strong>. Traduzco lo técnico —IA, backend, automatización— a lenguaje de negocio, algo clave cuando el interlocutor no es técnico.",
+    "about.p3": "<strong>Comunicación:</strong> vengo de la Filología de Lenguas Modernas y de años liderando equipos. Sé explicar lo técnico en lenguaje de negocio, y por eso mis formaciones se entienden y se aplican. Imparto formación en <strong>español o en inglés</strong>.",
     "about.stack.languages": "Lenguajes",
     "about.stack.core": "Backend y Datos",
     "about.stack.ai": "IA en producción & CI/CD",
@@ -225,7 +225,7 @@ const translations = {
     "training.who.title": "Para quién",
     "training.who.text": "Empresas y organizaciones que ya usan (o van a usar) herramientas de IA y quieren que su equipo les saque partido de verdad.",
     "training.format.title": "Formato",
-    "training.format.f1": "Sesiones en directo por Microsoft Teams, en bloques de 2 horas.",
+    "training.format.f1": "Sesiones en directo por videollamada (Teams, Google Meet o la herramienta que uséis), en bloques de 2 horas.",
     "training.format.f2": "Programa de referencia: 10 horas en 5 sesiones.",
     "training.format.f3": "Un ejercicio práctico en cada sesión, que se corrige al inicio de la siguiente.",
     "training.format.f4": "Cada asistente recibe una guía-resumen en PDF al final.",
@@ -269,7 +269,7 @@ const translations = {
     "experience.e0.desc": "Partiendo de una base backend sólida, mi objetivo es crecer hacia la ingeniería Cloud & DevOps: profundizar en la Infraestructura como Código (Terraform), la orquestación de contenedores con Kubernetes y los pipelines CI/CD en AWS y GCP. Quiero dominar todo el recorrido, del código a una infraestructura de producción resiliente y automatizada.",
     "experience.free.role": "Desarrollador Freelance — Automatización con IA",
     "experience.free.date": "2026 — Actualidad",
-    "experience.free.desc": "Ayudo a clínicas, inmobiliarias y autónomos a automatizar la atención al cliente y la captación de leads: agentes de IA en WhatsApp, agenda de citas, automatizaciones y desarrollo a medida — llevados a producción, no en demo.",
+    "experience.free.desc": "Formación en IA para equipos de empresa, también como apoyo de consultoras IT, y automatizaciones y desarrollo a medida para negocios, llevados a producción, no en demo.",
     "experience.e1.role": "Desarrollador Backend — Coinscrap Finance (fintech)",
     "experience.e1.date": "Abr 2026 — Jul 2026 · Prácticas",
     "experience.e1.desc": "Integré LLM en producción con Python, dentro de un producto fintech real. APIs REST, PostgreSQL/SQLAlchemy, testing automatizado (pytest) y entornos en contenedores con Docker.",
@@ -280,7 +280,7 @@ const translations = {
     "experience.e3.date": "6 años · hasta 2024",
     "experience.e3.desc": "Seis años en retail liderando equipos y operaciones de principio a fin. Trato directo con cliente, negociación de alto nivel y, sobre todo, conseguir que la gente adopte de verdad nuevas herramientas y procesos — la parte que decide si la tecnología aporta o se queda en un cajón.",
     "contact.title": "¿Hablamos?<span class=\"dot\">.</span>",
-    "contact.desc": "Cuéntame qué proceso te está costando tiempo, qué te gustaría automatizar o qué formación necesita tu equipo. En una llamada corta vemos si tiene sentido — sin compromiso. ¿Prefieres contratarme como desarrollador? También estoy abierto a ello.",
+    "contact.desc": "Cuéntame qué proceso os está costando tiempo, qué te gustaría automatizar o qué formación necesita tu equipo. Si eres una consultora y buscas a alguien para formar a tus clientes o desarrollar soluciones con IA, también hablamos. Una llamada corta y vemos si tiene sentido, sin compromiso.",
     "contact.whatsapp": "Escríbeme por WhatsApp",
     "contact.btn": "Enviar un email",
     "footer.copy": "&copy; <span id=\"year\">2026</span> Miguel García Hermida"
@@ -477,81 +477,92 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Demo de agente de WhatsApp: reproduce una conversación simulada
- * cuando la sección entra en pantalla. Con prefers-reduced-motion
- * muestra la conversación completa sin animar.
+ * Sección "No todo se arregla con IA": escena animada de una factura que
+ * llega por email y acaba en la hoja de cálculo (correo, carpeta, lectura
+ * con IA, comprobación, hoja y aviso). El texto de cada paso sale de la
+ * lista #autoSteps del HTML. Sin JS o con prefers-reduced-motion no se
+ * activa .is-live y se ve esa lista estática en su lugar.
  */
-function initWaDemo() {
-  const chat = document.getElementById('waChat');
-  const replayBtn = document.getElementById('waReplay');
-  if (!chat) return;
+function initAutoFlow() {
+  const list = document.getElementById('autoSteps');
+  const replayBtn = document.getElementById('autoReplay');
+  if (!list) return;
+  const flow = list.closest('.auto-flow');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (replayBtn) replayBtn.hidden = true;
+    return;
+  }
 
-  const script = [
-    { who: 'out', time: '23:41', text: 'Hola, ¿tenéis hueco esta semana para fisio de espalda?' },
-    { who: 'in', time: '23:41', text: '¡Hola! Soy el asistente de Clínica Aurora 😊 Sí, hay hueco. ¿Te viene mejor jueves o viernes?' },
-    { who: 'out', time: '23:42', text: 'El jueves por la tarde' },
-    { who: 'in', time: '23:42', text: 'El jueves tengo libre a las 17:00 y a las 18:30. ¿Cuál prefieres?' },
-    { who: 'out', time: '23:42', text: 'A las 17:00' },
-    { who: 'in', time: '23:42', text: 'Listo ✅ Cita reservada: jueves a las 17:00 con fisioterapia. Te escribo el día antes para recordártelo.' },
-    { who: 'sys', text: '📅 Añadida a la agenda · Recordatorio programado' }
-  ];
+  const steps = Array.from(list.querySelectorAll('.auto-step')).map((li) => ({
+    text: li.querySelector('.auto-step-text').textContent,
+    tag: li.querySelector('.auto-tag').textContent,
+    ai: li.classList.contains('is-ai')
+  }));
+  const titles = ['Correo', 'Drive', 'Lectura con IA', 'Lectura con IA', 'Hoja de cálculo', 'Hoja de cálculo'];
+  const durations = [2300, 2100, 3300, 2300, 2300, 3200];
+  const scenes = Array.from(flow.querySelectorAll('.af-scene'));
+  const segs = Array.from(flow.querySelectorAll('#afProgress i'));
+  const caption = flow.querySelector('.af-caption');
+  const els = {
+    title: document.getElementById('afTitle'),
+    num: document.getElementById('afNum'),
+    text: document.getElementById('afText'),
+    tag: document.getElementById('afTag')
+  };
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  flow.classList.add('is-live');
+
+  function setStep(n, restart) {
+    const step = steps[n - 1];
+    flow.dataset.step = String(n);
+    scenes.forEach((sc) => {
+      const on = sc.dataset.scene.split(' ').includes(String(n));
+      if (on && restart && sc.classList.contains('is-active')) {
+        // Reinicia las animaciones CSS de la escena (al repetir).
+        sc.classList.remove('is-active');
+        void sc.offsetWidth;
+      }
+      sc.classList.toggle('is-active', on);
+    });
+    segs.forEach((seg, i) => {
+      seg.classList.toggle('is-done', i < n - 1);
+      seg.classList.toggle('is-current', i === n - 1);
+    });
+    els.title.textContent = titles[n - 1];
+    els.num.textContent = String(n);
+    els.text.textContent = step.text;
+    els.tag.textContent = step.tag;
+    els.tag.classList.toggle('is-ai', step.ai);
+    caption.classList.remove('is-swap');
+    void caption.offsetWidth;
+    caption.classList.add('is-swap');
+  }
+
   let runId = 0;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  const addMsg = (m) => {
-    const el = document.createElement('div');
-    el.className = 'wa-msg ' + m.who;
-    el.textContent = m.text;
-    if (m.time) {
-      const t = document.createElement('time');
-      t.textContent = m.time;
-      el.appendChild(t);
-    }
-    chat.appendChild(el);
-  };
-
   async function play() {
     const id = ++runId;
-    chat.innerHTML = '';
-    if (reduced) {
-      script.forEach(addMsg);
-      return;
-    }
-    await wait(600);
-    for (const m of script) {
+    for (let n = 1; n <= steps.length; n++) {
       if (id !== runId) return;
-      if (m.who === 'in') {
-        const typing = document.createElement('div');
-        typing.className = 'wa-typing';
-        typing.innerHTML = '<span></span><span></span><span></span>';
-        chat.appendChild(typing);
-        await wait(1300);
-        typing.remove();
-      } else if (m.who === 'out') {
-        await wait(1100);
-      } else {
-        await wait(500);
-      }
-      if (id !== runId) return;
-      addMsg(m);
+      setStep(n, n === 1);
+      await wait(durations[n - 1]);
     }
   }
 
+  setStep(1, false);
   if (replayBtn) replayBtn.addEventListener('click', play);
 
-  let started = false;
   const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !started) {
-      started = true;
+    if (entries[0].isIntersecting) {
+      observer.disconnect();
       play();
     }
   }, { threshold: 0.4 });
-  observer.observe(chat);
+  observer.observe(flow);
 }
 
-document.addEventListener('DOMContentLoaded', initWaDemo);
+document.addEventListener('DOMContentLoaded', initAutoFlow);
 
 
 /**
