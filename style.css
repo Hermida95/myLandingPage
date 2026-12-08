@@ -435,6 +435,7 @@ section:last-of-type {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 72%;
   filter: grayscale(100%);
   transition: filter var(--transition);
 }
@@ -2302,7 +2303,7 @@ details.project-row .project-tech i[class*="fa-"] {
 .hero-photo {
   grid-area: photo;
   margin: 0;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--border-color);
@@ -2314,7 +2315,7 @@ details.project-row .project-tech i[class*="fa-"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 80%;
+  object-position: 50% 20%;
 }
 
 .hero-id {
@@ -2353,7 +2354,7 @@ details.project-row .project-tech i[class*="fa-"] {
   .hero-id { display: contents; }
   .hero-name { grid-area: name; text-align: left; }
   .hero-id .cta-group { grid-area: cta; justify-content: flex-start; }
-  .hero-photo { aspect-ratio: 2 / 1; }
+  .hero-photo { aspect-ratio: 4 / 3; }
   .hero-grid .hero-description { margin: 0; max-width: none; }
 }
 
