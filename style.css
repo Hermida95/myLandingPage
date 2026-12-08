@@ -436,12 +436,6 @@ section:last-of-type {
   height: 100%;
   object-fit: cover;
   object-position: 50% 72%;
-  filter: grayscale(100%);
-  transition: filter var(--transition);
-}
-
-.profile-img:hover {
-  filter: grayscale(0%);
 }
 
 .social-links {
@@ -2308,14 +2302,35 @@ details.project-row .project-tech i[class*="fa-"] {
   overflow: hidden;
   border: 1px solid var(--border-color);
   box-shadow: 0 24px 48px -24px rgba(30, 64, 175, 0.35);
+  position: relative;
+  background: #c4c0bb;
 }
 
+/* El retrato se muestra entero (contain) para que la cara no salga tan
+   grande; los laterales los rellena una copia desenfocada de la misma foto. */
 .hero-photo img {
   display: block;
+  position: relative;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  /* Funde los bordes del retrato (cuadrado en un hueco 4:3: ocupa del 12,5% al 87,5%) */
+  -webkit-mask-image: linear-gradient(to right, transparent 12.5%, #000 21%, #000 79%, transparent 87.5%);
+  mask-image: linear-gradient(to right, transparent 12.5%, #000 21%, #000 79%, transparent 87.5%);
+}
+
+.hero-photo .hero-photo-bg {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hero-photo .hero-photo-bg {
+  position: absolute;
+  inset: 0;
   object-fit: cover;
-  object-position: 50% 20%;
+  filter: blur(24px);
+  transform: scale(1.2);
 }
 
 .hero-id {
