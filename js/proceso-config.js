@@ -15,7 +15,7 @@
 export const PROCESO = {
   titulo: 'Tu proceso, pieza a pieza',
   entradilla:
-    'No todo un proceso necesita IA. Lo separo en piezas y cada una va a quien mejor la resuelve.',
+    'Separo tu proceso en piezas y cada una va a quien mejor la resuelve: una regla automática, la IA o una persona de tu equipo.',
   tabsLabel: 'Elige un tipo de negocio',
 
   escenas: [
