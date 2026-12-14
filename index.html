@@ -37,6 +37,7 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script type="module" src="js/proceso.js"></script>
 
     <!-- Tema temprano (evita parpadeo) + decide la animación de entrada:
          solo la primera visita de la sesión y si el usuario no pide reducir movimiento. -->
@@ -315,6 +316,13 @@
             </div>
         </section>
 <!-- ================= FIN AUTOMATIZACIÓN ================= -->
+
+        <!-- =========================================================
+     TU PROCESO, PIEZA A PIEZA (solo ES). Se monta desde js/proceso.js;
+     textos, sectores y CTA en js/proceso-config.js; estilos en el
+     bloque 20 de style.css. Para quitarla: borra esta sección y su <script>.
+     ========================================================= -->
+        <section id="proceso" class="proc" data-lang-only="es" data-proceso aria-labelledby="procTitle"></section>
 
         <!-- =========================================================
      SERVICIOS — sección de ventas (solo ES, oculta en EN/FR).
