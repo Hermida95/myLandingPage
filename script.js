@@ -10,9 +10,13 @@
  *    attributes, data-i18n-attr="href:key;alt:key". The English text lives in
  *    translations.en. If a key is missing in translations.es, the original
  *    Spanish from the HTML is restored, so Spanish is written only once.
- *  - First visit: Spanish if the browser is in es/gl/ca/eu, English otherwise.
- *  - Each language change fires a "langchange" event on document
- *    (js/proceso.js listens to it to redraw its section).
+ *  - La landing tiene una URL por idioma: / (es, index.html) y /en (en.html).
+ *    en.html se GENERA con `python3 tools/build_i18n.py` a partir de index.html
+ *    y translations.en: después de cambiar cualquier texto, vuelve a ejecutarlo.
+ *    En esas páginas el idioma lo decide la URL (<html data-lang-page>) y el
+ *    selector ES/EN son enlaces normales, así Google indexa cada idioma aparte.
+ *  - cv.html sigue cambiando de idioma en la propia página (por defecto, español).
+ *  - Each language change fires a "langchange" event on document.
  */
 
 // Translations Dictionary
@@ -22,7 +26,7 @@ const translations = {
     "nav.work": "Work",
     "nav.cv": "CV",
     "nav.contact": "Contact",
-    "hero.role": "AI training and&nbsp;automation for businesses",
+    "hero.role": "AI training and&nbsp;automation for small businesses",
     "hero.cv": "View CV",
     "hero.chip1": "AI training",
     "hero.chip2": "Automations",
@@ -42,7 +46,7 @@ const translations = {
     "about.stack.ai": "AI in Production & CI/CD",
     "about.stack.learning": "Expanding · In Progress",
     "nav.training": "Training",
-    "training.title": "AI training for companies<span class=\"dot\">.</span>",
+    "training.title": "AI training for your team<span class=\"dot\">.</span>",
     "training.lead": "Hands-on training for non-technical teams (admin and office staff, clinic staff, lab technicians...) so they use AI in their real work, safely and productively, with tools such as ChatGPT, Claude or Microsoft 365 Copilot.",
     "training.langs": "Delivered in English or Spanish.",
     "training.who.title": "Who it's for",
@@ -106,8 +110,8 @@ const translations = {
     "contact.desc": "Tell me which process is costing you time, what you'd like to automate or what training your team needs. If you're a consultancy looking for someone to train your clients or build AI solutions, let's talk too. A short call and we'll see if it makes sense, no strings attached.",
     "contact.whatsapp": "Message me on WhatsApp",
     "contact.btn": "Email me",
-    "meta.title": "Miguel García Hermida · AI training and automation",
-    "meta.desc": "AI training for teams, automations and custom software for companies and consultancies. AI where it adds value: you pay for the result, not the hype.",
+    "meta.title": "Miguel García Hermida · AI training and automation for small businesses",
+    "meta.desc": "AI training for your team, automations and custom software for small businesses and consultancies. AI where it adds value: you pay for the result, not the hype.",
     "nav.auto": "Automation",
     "nav.services": "Services",
     "hero.wa.href": "https://wa.me/34626356949?text=Hi%20Miguel%2C%20I%27ve%20seen%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project%20or%20AI%20training%20for%20my%20team.",
@@ -217,6 +221,12 @@ const translations = {
     "faq.q9": "Do you solve everything with AI?",
     "faq.a9": "No. If a task can be solved with a script or an automated workflow, that's cheaper and more reliable, and that's what I'll suggest. I use AI where it really adds value. And as a software developer, I can also build backends, APIs and full applications.",
     "about.photo.alt": "Miguel García Hermida on a mountain summit with his dog",
+    "meta.url": "https://mhermida.vercel.app/en",
+    "meta.locale": "en_GB",
+    "meta.locale.alt": "es_ES",
+    "meta.og.title": "AI training and automation for small businesses · Miguel García Hermida",
+    "meta.og.desc": "AI training for your team, automations and custom software for small businesses and consultancies. AI only where it really adds value.",
+    "meta.og.alt": "Miguel García Hermida: AI training for your team, automations and custom software for small businesses and consultancies",
     "footer.copy": "&copy; <span id=\"year\">2026</span> Miguel García Hermida"
   },
   es: {
@@ -224,7 +234,7 @@ const translations = {
     "nav.work": "Proyectos",
     "nav.cv": "CV",
     "nav.contact": "Contacto",
-    "hero.role": "Formación en IA y&nbsp;automatización para empresas",
+    "hero.role": "Formación en IA y&nbsp;automatización para pymes",
     "hero.chip1": "Formación en IA",
     "hero.chip2": "Automatizaciones",
     "hero.chip3": "Software a medida",
@@ -243,7 +253,7 @@ const translations = {
     "about.stack.ai": "IA en producción & CI/CD",
     "about.stack.learning": "Ampliando · en curso",
     "nav.training": "Formación",
-    "training.title": "Formación en IA para empresas<span class=\"dot\">.</span>",
+    "training.title": "Formación en IA para tu equipo<span class=\"dot\">.</span>",
     "training.lead": "Formación práctica para equipos no técnicos (administración, oficina, personal de clínica, técnicos de laboratorio...) para que usen la IA en su trabajo real, de forma segura y productiva, con herramientas como ChatGPT, Claude o Microsoft 365 Copilot.",
     "training.langs": "Impartida en español o en inglés.",
     "training.who.title": "Para quién",
@@ -373,19 +383,20 @@ class Portfolio {
    * Initializes Language system. Default is Spanish (sales-first).
    */
   setupLanguageManager() {
+    // En la landing el idioma lo fija la URL; en cv.html, lo último elegido.
+    const pageLang = document.documentElement.getAttribute('data-lang-page');
     const savedLang = localStorage.getItem('lang');
-    const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
-    const detected = /^(es|gl|ca|eu)\b/i.test(browserLang) ? 'es' : 'en';
-    const currentLang = translations[savedLang] ? savedLang : detected;
-    this.i18nDefaults = new Map();   // elemento -> innerHTML original (español)
+    const currentLang = pageLang || (translations[savedLang] ? savedLang : 'es');
+    this.i18nDefaults = new Map();   // elemento -> innerHTML original
     this.i18nAttrDefaults = new Map(); // elemento -> { atributo: valor original }
-    const metaDesc = document.querySelector('meta[name="description"]');
-    this.metaDefaults = { title: document.title, desc: metaDesc ? metaDesc.content : '' };
     this.applyLanguage(currentLang);
 
     this.langButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        this.applyLanguage(btn.getAttribute('data-lang'));
+        const lang = btn.getAttribute('data-lang');
+        // Enlace (landing): se navega a la otra URL; se recuerda para el CV.
+        if (btn.tagName === 'A') { localStorage.setItem('lang', lang); return; }
+        this.applyLanguage(lang);
         this.setCopyrightYear(); // Fix year span inside i18n
       });
     });
@@ -394,7 +405,7 @@ class Portfolio {
   applyLanguage(lang) {
     if (!translations[lang]) lang = 'es';
     document.documentElement.setAttribute('lang', lang);
-    localStorage.setItem('lang', lang);
+    try { localStorage.setItem('lang', lang); } catch (e) { /* modo privado */ }
 
     // Update selector UI: highlight the active language
     this.langButtons.forEach(btn => {
@@ -425,13 +436,6 @@ class Portfolio {
       });
     });
 
-    // Título y descripción de la página (solo donde el <html> lo pide).
-    const root = document.documentElement;
-    const titleKey = root.getAttribute('data-i18n-title');
-    if (titleKey) document.title = dict[titleKey] || this.metaDefaults.title;
-    const descKey = root.getAttribute('data-i18n-desc');
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (descKey && metaDesc) metaDesc.content = dict[descKey] || this.metaDefaults.desc;
 
     // Show sales-only content (Servicios, FAQ, sales hero bits) only in Spanish.
     // Inline display:none beats class rules like .btn { display:inline-flex }.

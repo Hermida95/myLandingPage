@@ -11,15 +11,10 @@
    ========================================================= */
 import { procesoTexto } from './proceso-config.js';
 
-// Idioma inicial: el mismo criterio que script.js (guardado o el del navegador).
-// Después, script.js avisa de cada cambio con el evento "langchange".
+// Idioma: el de la página (index.html = es, en.html = en). Si alguna vez
+// cambia en vivo, script.js avisa con el evento "langchange".
 function idiomaInicial() {
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'es' || saved === 'en') return saved;
-  } catch (e) { /* sin localStorage: se decide por el navegador */ }
-  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
-  return /^(es|gl|ca|eu)\b/i.test(nav) ? 'es' : 'en';
+  return document.documentElement.lang === 'en' ? 'en' : 'es';
 }
 
 let lang = idiomaInicial();

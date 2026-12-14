@@ -1,32 +1,209 @@
 <!DOCTYPE html>
-<html lang="es" data-i18n-title="meta.title" data-i18n-desc="meta.desc">
+<html lang="es" data-lang-page="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miguel García Hermida · Formación y automatización con IA</title>
-    <meta name="description"
-        content="Formación en IA para equipos, automatizaciones y software a medida para empresas y consultoras. IA donde aporta: pagas por el resultado, no por la moda.">
-    <link rel="canonical" href="https://mhermida.vercel.app/">
+    <title data-i18n="meta.title">Miguel García Hermida · Formación en IA y automatización para pymes</title>
+    <meta name="description" data-i18n-attr="content:meta.desc"
+        content="Formación en IA para tu equipo, automatizaciones y software a medida para pymes y consultoras. IA donde aporta: pagas por el resultado, no por la moda.">
+    <link rel="canonical" href="https://mhermida.vercel.app/" data-i18n-attr="href:meta.url">
+    <!-- i18n:alternates (lo genera tools/build_i18n.py) -->
+    <link rel="alternate" hreflang="es" href="https://mhermida.vercel.app/">
+    <link rel="alternate" hreflang="en" href="https://mhermida.vercel.app/en">
+    <link rel="alternate" hreflang="x-default" href="https://mhermida.vercel.app/">
+    <!-- /i18n:alternates -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Miguel García Hermida">
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:locale:alternate" content="en_GB">
-    <meta property="og:url" content="https://mhermida.vercel.app/">
-    <meta property="og:title" content="Automatización y formación en IA para empresas · Miguel García Hermida">
-    <meta property="og:description"
-        content="Formación en IA para equipos y automatizaciones y software a medida para empresas y consultoras. IA solo donde aporta de verdad.">
+    <meta property="og:locale" content="es_ES" data-i18n-attr="content:meta.locale">
+    <meta property="og:locale:alternate" content="en_GB" data-i18n-attr="content:meta.locale.alt">
+    <meta property="og:url" content="https://mhermida.vercel.app/" data-i18n-attr="content:meta.url">
+    <meta property="og:title" content="Formación en IA y automatización para pymes · Miguel García Hermida" data-i18n-attr="content:meta.og.title">
+    <meta property="og:description" data-i18n-attr="content:meta.og.desc"
+        content="Formación en IA para tu equipo, automatizaciones y software a medida para pymes y consultoras. IA solo donde aporta de verdad.">
     <meta property="og:image" content="https://mhermida.vercel.app/img/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Miguel García Hermida: formación en IA para equipos, automatizaciones y software a medida para empresas y consultoras">
+    <meta property="og:image:alt" content="Miguel García Hermida: formación en IA para tu equipo, automatizaciones y software a medida para pymes y consultoras" data-i18n-attr="content:meta.og.alt">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Automatización y formación en IA para empresas · Miguel García Hermida">
-    <meta name="twitter:description"
-        content="Formación en IA para equipos y automatizaciones y software a medida para empresas y consultoras. IA solo donde aporta de verdad.">
+    <meta name="twitter:title" content="Formación en IA y automatización para pymes · Miguel García Hermida" data-i18n-attr="content:meta.og.title">
+    <meta name="twitter:description" data-i18n-attr="content:meta.og.desc"
+        content="Formación en IA para tu equipo, automatizaciones y software a medida para pymes y consultoras. IA solo donde aporta de verdad.">
     <meta name="twitter:image" content="https://mhermida.vercel.app/img/og.jpg">
-    <meta name="twitter:image:alt" content="Miguel García Hermida: formación en IA para equipos, automatizaciones y software a medida para empresas y consultoras">
+    <meta name="twitter:image:alt" content="Miguel García Hermida: formación en IA para tu equipo, automatizaciones y software a medida para pymes y consultoras" data-i18n-attr="content:meta.og.alt">
+    <!-- i18n:jsonld (lo genera tools/build_i18n.py) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://mhermida.vercel.app/#negocio",
+      "name": "Miguel García Hermida",
+      "url": "https://mhermida.vercel.app/",
+      "image": "https://mhermida.vercel.app/img/og.jpg",
+      "description": "Formación en IA para tu equipo, automatizaciones y software a medida para pymes y consultoras. IA donde aporta: pagas por el resultado, no por la moda.",
+      "telephone": "+34626356949",
+      "availableLanguage": [
+        "es",
+        "en"
+      ],
+      "founder": {
+        "@id": "https://mhermida.vercel.app/#persona"
+      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Formación en IA para equipos",
+            "description": "Tu equipo usando la IA en su trabajo diario."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Automatizaciones a medida",
+            "description": "Conecto tus herramientas y elimino trabajo manual."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Diagnóstico y solución con IA",
+            "description": "Me cuentas qué falla y te digo cómo resolverlo."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Lectura de documentos con IA",
+            "description": "Facturas y albaranes en PDF, convertidos en datos."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Software a medida",
+            "description": "Backend, API o aplicación completa, hecha para ti."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Webs y aplicaciones para negocios",
+            "description": "Webs que traen contactos y herramientas internas."
+          }
+        }
+      ],
+      "inLanguage": "es"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mhermida.vercel.app/#persona",
+      "name": "Miguel García Hermida",
+      "url": "https://mhermida.vercel.app/",
+      "jobTitle": "Formación en IA y automatización para pymes",
+      "sameAs": [
+        "https://github.com/Hermida95",
+        "https://www.linkedin.com/in/miguel-garcía-hermida-796b67180/",
+        "https://mhermida.vercel.app/cv"
+      ],
+      "knowsLanguage": [
+        "es",
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mhermida.vercel.app/#faq",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del alcance. Suele ser un pago único por el proyecto y, si quieres, una cuota mensual de mantenimiento. Lo hablamos en una llamada corta y te doy un número claro, sin sorpresas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto se tarda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una automatización sencilla puede estar funcionando en 1-2 semanas, y una formación se organiza en cuanto cerramos fechas y temario. Los proyectos más grandes, algo más. Te doy un plazo concreto antes de empezar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es seguro con mis datos y los de mis pacientes o clientes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Trabajo conforme al RGPD, sin exponer información sensible. He desarrollado software en una empresa del sector financiero, un entorno donde con los datos no se juega."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "No tengo ni idea de tecnología, ¿es un problema?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para nada. Me encargo yo de todo y te lo dejo funcionando y documentado. Tú solo tienes que contarme cómo funciona tu negocio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona con las herramientas que ya uso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Me integro con lo que ya tienes: tu email, tu agenda, tu CRM, tu hoja de cálculo o Microsoft 365. No hace falta cambiar de sistema."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tienes clientes o referencias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Consultoras IT confían en mí para formar a sus clientes; por ejemplo, he impartido un curso de Microsoft 365 Copilot para un laboratorio de análisis. También he formado en IA a clínicas sanitarias y veterinarias, un despacho de abogados y un crematorio de animales, entre otros negocios, he hecho la web de Clínica Carmelo y he automatizado la atención al cliente de una clínica. Más arriba tienes además mis proyectos propios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa cuando lo entregas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Te queda funcionando y documentado, y tu equipo puede mantenerlo. Si lo prefieres, me quedo con una cuota mensual para mejoras y soporte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajas con consultoras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedo formar en IA a vuestros clientes, desarrollar automatizaciones o software a medida para un proyecto concreto, o ser vuestro apoyo técnico cuando un cliente pide algo con IA. Hablamos de cómo encajarlo en vuestra forma de trabajar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Todo lo resuelves con IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Si una tarea se resuelve con un script o un flujo automatizado, es más barato y más fiable, y es lo que te propongo. La IA la uso donde aporta de verdad. Y como soy desarrollador de software, también puedo construir backends, APIs y aplicaciones completas."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- /i18n:jsonld -->
 
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
@@ -83,19 +260,19 @@
                 <a href="#formacion" data-i18n="nav.training">Formación</a>
                 <a href="#automatizacion" data-i18n="nav.auto">Automatización</a>
                 <a href="#servicios" data-i18n="nav.services">Servicios</a>
-                <a href="#projects" data-i18n="nav.work">Work</a>
-                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#projects" data-i18n="nav.work">Proyectos</a>
+                <a href="#about" data-i18n="nav.about">Perfil</a>
             </nav>
             <div class="nav-actions">
                 <div class="lang-toggle-wrapper" role="group" aria-label="Select language">
-                    <button class="lang-option" data-lang="es">ES</button>
+                    <a class="lang-option" data-lang="es" href="/" hreflang="es" lang="es">ES</a>
                     <span class="lang-sep" aria-hidden="true">/</span>
-                    <button class="lang-option" data-lang="en">EN</button>
+                    <a class="lang-option" data-lang="en" href="/en" hreflang="en" lang="en">EN</a>
                 </div>
                 <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
                     <i class="fas fa-moon"></i>
                 </button>
-                <a href="#contact" class="btn btn-primary" data-i18n="nav.contact">Contact</a>
+                <a href="#contact" class="btn btn-primary" data-i18n="nav.contact">Contacto</a>
             </div>
         </div>
     </header>
@@ -106,16 +283,15 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-id">
-                        <h1 class="hero-name">Miguel Garcia Hermida<span class="dot">.</span></h1>
+                        <p class="hero-name">Miguel Garcia Hermida<span class="dot">.</span></p>
                         <div class="cta-group">
                             <a class="btn btn-primary btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo." data-i18n-attr="href:hero.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="hero.whatsapp">Escríbeme por WhatsApp</span></a>
                             <a href="#formacion" class="btn btn-secondary"><i class="fas fa-arrow-down" aria-hidden="true"></i> <span data-i18n="hero.more">Formación y servicios</span></a>
                             <a href="https://github.com/Hermida95" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
-                    <h2 class="hero-role" data-i18n="hero.role">Formación en IA y&nbsp;automatización para empresas</h2>
-                    <p class="hero-description" data-i18n="hero.desc">
-                            Ayudo a empresas y consultoras a sacar partido a la IA: <strong>formo a sus equipos</strong> y desarrollo <strong>automatizaciones y software a medida</strong>. Soy desarrollador de software y antes dirigí equipos durante seis años, así que hablo el idioma del negocio, no solo el del código.</p>
+                    <h1 class="hero-role" data-i18n="hero.role">Formación en IA y&nbsp;automatización para pymes</h1>
+                    <p class="hero-description" data-i18n="hero.desc">Ayudo a empresas y consultoras a sacar partido a la IA: <strong>formo a sus equipos</strong> y desarrollo <strong>automatizaciones y software a medida</strong>. Soy desarrollador de software y antes dirigí equipos durante seis años, así que hablo el idioma del negocio, no solo el del código.</p>
                     <ul class="hero-chips">
                         <li data-i18n="hero.chip1">Formación en IA</li>
                         <li data-i18n="hero.chip2">Automatizaciones</li>
@@ -166,7 +342,7 @@
      ========================================================= -->
         <section id="formacion" class="training">
             <div class="container">
-                <h2 class="section-title training-title" data-i18n="training.title">Formación en IA para empresas<span class="dot">.</span></h2>
+                <h2 class="section-title training-title" data-i18n="training.title">Formación en IA para tu equipo<span class="dot">.</span></h2>
                 <p class="training-lead" data-i18n="training.lead">Formación práctica para equipos no técnicos (administración, oficina, personal de clínica, técnicos de laboratorio...) para que usen la IA en su trabajo real, de forma segura y productiva, con herramientas como ChatGPT, Claude o Microsoft 365 Copilot.</p>
                 <p class="training-langs"><i class="fas fa-language" aria-hidden="true"></i> <span data-i18n="training.langs">Impartida en español o en inglés.</span></p>
 
@@ -458,8 +634,7 @@
 
         <section id="projects" class="projects">
             <div class="container">
-                <h2 class="section-title" data-i18n="projects.title">Projects<span
-                        class="dot">.</span></h2>
+                <h2 class="section-title" data-i18n="projects.title">Proyectos<span class="dot">.</span></h2>
 
                 <!-- Floating Image Container -->
                 <div id="hover-image-container" class="hover-image-container">
@@ -506,20 +681,20 @@
                         </details>
                     </div>
 
-                    <h3 class="project-group-title" data-i18n="projects.eco.title">Own ecosystem</h3>
-                    <p class="project-group-intro" data-i18n="projects.eco.intro">Own projects, built from start to finish.</p>
+                    <h3 class="project-group-title" data-i18n="projects.eco.title">Ecosistema propio</h3>
+                    <p class="project-group-intro" data-i18n="projects.eco.intro">Proyectos propios, construidos de principio a fin.</p>
 
                     <details class="project-row fade-in">
                         <summary>
                             <span class="project-row-info">
-                                <span class="project-overline" data-i18n="projects.p4.overline">Cloud-Native PWA</span>
+                                <span class="project-overline" data-i18n="projects.p4.overline">PWA Cloud-Native</span>
                                 <h3 class="project-title cursor-hover-item" data-image="img/training-tracker.svg">Training Tracker</h3>
-                                <span class="project-line" data-i18n="projects.p4.line">…</span>
+                                <span class="project-line" data-i18n="projects.p4.line">App de rutinas de gimnasio y hábitos, funcionando en la nube.</span>
                             </span>
                             <span class="project-tech"><i class="devicon-fastapi-plain colored" role="img" aria-label="FastAPI" title="FastAPI"></i><i class="devicon-react-original colored" role="img" aria-label="React" title="React"></i><i class="devicon-terraform-plain colored" role="img" aria-label="Terraform" title="Terraform"></i><i class="devicon-googlecloud-plain colored" role="img" aria-label="GCP Cloud Run" title="GCP Cloud Run"></i></span>
                         </summary>
                         <div class="project-body">
-                            <p class="project-desc" data-i18n="projects.p4.desc">A full-stack fitness & habits PWA: periodized gym routines, daily streaks, body-metrics tracking, and scheduled anti-sedentary notifications. Multi-user with JWT auth, deployed to GCP Cloud Run via Terraform and GitHub Actions CI/CD.</p>
+                            <p class="project-desc" data-i18n="projects.p4.desc">Una PWA full-stack de fitness y hábitos: rutinas de gimnasio periodizadas, rachas diarias, seguimiento de métricas corporales y notificaciones antisedentarismo programadas. Multiusuario con autenticación JWT, desplegada en GCP Cloud Run mediante Terraform y pipelines CI/CD de GitHub Actions.</p>
                             <p class="project-stack">FastAPI · React PWA · Terraform · GCP Cloud Run</p>
                         <div class="project-links">
                             <a href="https://github.com/Hermida95/training-tracker" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository" title="Source Code"><i class="fab fa-github"></i></a>
@@ -532,12 +707,12 @@
                             <span class="project-row-info">
                                 <span class="project-overline" data-i18n="projects.rehab.overline">Full-Stack · Healthtech</span>
                                 <h3 class="project-title cursor-hover-item" data-image="img/rehab.svg">REHAB</h3>
-                                <span class="project-line" data-i18n="projects.rehab.line">…</span>
+                                <span class="project-line" data-i18n="projects.rehab.line">App de terapia para personas que se recuperan de un daño cerebral.</span>
                             </span>
                             <span class="project-tech"><i class="devicon-react-original colored" role="img" aria-label="React" title="React"></i><i class="devicon-typescript-plain colored" role="img" aria-label="TypeScript" title="TypeScript"></i><i class="devicon-fastapi-plain colored" role="img" aria-label="FastAPI" title="FastAPI"></i><i class="devicon-postgresql-plain colored" role="img" aria-label="PostgreSQL" title="PostgreSQL"></i><i class="devicon-docker-plain colored" role="img" aria-label="Docker" title="Docker"></i></span>
                         </summary>
                         <div class="project-body">
-                            <p class="project-desc" data-i18n="projects.rehab.desc">A therapeutic PWA for patients with acquired brain injury (stroke, TBI). Built under strict clinical-accessibility principles: near-zero cognitive load, oversized hitboxes, error-tolerant "magnetic" drag & drop and positive feedback. Production-grade deployment with hardened security (nginx, CSP).</p>
+                            <p class="project-desc" data-i18n="projects.rehab.desc">Una PWA terapéutica para pacientes con daño cerebral adquirido (ictus, TCE). Diseñada bajo principios estrictos de accesibilidad clínica: carga cognitiva casi nula, hitboxes enormes, drag & drop "magnético" tolerante al error motriz y feedback positivo. Despliegue de producción con seguridad endurecida (nginx, CSP).</p>
                             <p class="project-stack">React · TypeScript · FastAPI · PostgreSQL · Docker</p>
                         </div>
                     </details>
@@ -545,14 +720,14 @@
                     <details class="project-row fade-in">
                         <summary>
                             <span class="project-row-info">
-                                <span class="project-overline" data-i18n="projects.p1.overline">Enterprise Tooling</span>
+                                <span class="project-overline" data-i18n="projects.p1.overline">Herramientas Empresariales</span>
                                 <h3 class="project-title cursor-hover-item" data-image="img/icon.png">EvaOS</h3>
-                                <span class="project-line" data-i18n="projects.p1.line">…</span>
+                                <span class="project-line" data-i18n="projects.p1.line">Gestión de personal con cálculo automático de salarios.</span>
                             </span>
                             <span class="project-tech"><i class="devicon-react-original colored" role="img" aria-label="React" title="React"></i><i class="devicon-typescript-plain colored" role="img" aria-label="TypeScript" title="TypeScript"></i><i class="fas fa-layer-group" role="img" aria-label="Clean Architecture" title="Clean Architecture"></i></span>
                         </summary>
                         <div class="project-body">
-                            <p class="project-desc" data-i18n="projects.p1.desc">A comprehensive workforce management application emphasizing Clean Architecture. Features dynamic salary calculations based on contract variables.</p>
+                            <p class="project-desc" data-i18n="projects.p1.desc">Una aplicación integral de gestión de personal centrada en Clean Architecture. Cálculos dinámicos de salario basados en las variables del contrato.</p>
                             <p class="project-stack">React · TypeScript · Clean Architecture</p>
                         <div class="project-links">
                             <a href="https://github.com/Hermida95/eva-os" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository" title="Source Code"><i class="fab fa-github"></i></a>
@@ -561,19 +736,19 @@
                         </div>
                     </details>
 
-                    <h3 class="project-group-title" data-i18n="projects.other.title">Other projects</h3>
+                    <h3 class="project-group-title" data-i18n="projects.other.title">Otros proyectos</h3>
 
                     <details class="project-row fade-in">
                         <summary>
                             <span class="project-row-info">
-                                <span class="project-overline" data-i18n="projects.invoice.overline">AI Agent · Document Automation</span>
+                                <span class="project-overline" data-i18n="projects.invoice.overline">Agente IA · Automatización documental</span>
                                 <h3 class="project-title cursor-hover-item" data-image="img/invoice.svg">Invoice Extraction Agent</h3>
-                                <span class="project-line" data-i18n="projects.invoice.line">…</span>
+                                <span class="project-line" data-i18n="projects.invoice.line">Lee facturas en PDF y avisa de lo que no cuadra.</span>
                             </span>
                             <span class="project-tech"><i class="devicon-python-plain colored" role="img" aria-label="Python" title="Python"></i><i class="fas fa-robot" role="img" aria-label="Claude (tool use + vision)" title="Claude (tool use + vision)"></i><i class="fas fa-shield-halved" role="img" aria-label="Pydantic" title="Pydantic"></i><i class="devicon-streamlit-plain colored" role="img" aria-label="Streamlit" title="Streamlit"></i></span>
                         </summary>
                         <div class="project-body">
-                            <p class="project-desc" data-i18n="projects.invoice.desc">An AI agent that turns invoice and delivery-note PDFs (text or scanned) into structured, validated data ready for Google Sheets. It doesn't blindly trust the LLM: it cross-checks amounts (lines vs. tax base vs. total) and flags anything that doesn't add up as needs_review instead of letting bad data through.</p>
+                            <p class="project-desc" data-i18n="projects.invoice.desc">Un agente de IA que convierte PDFs de facturas y albaranes (con texto o escaneados) en datos estructurados y validados, listos para Google Sheets. No se fía ciegamente del LLM: cuadra los importes (líneas vs. base imponible vs. total) y marca como needs_review cualquier cosa que no encaje, en vez de dejar pasar un dato erróneo.</p>
                             <p class="project-stack">Python · Claude (tool use + vision) · Pydantic · Streamlit</p>
                         </div>
                     </details>
@@ -581,14 +756,14 @@
                     <details class="project-row fade-in">
                         <summary>
                             <span class="project-row-info">
-                                <span class="project-overline" data-i18n="projects.gitedu.overline">Developer Tool · Desktop</span>
+                                <span class="project-overline" data-i18n="projects.gitedu.overline">Herramienta Dev · Escritorio</span>
                                 <h3 class="project-title cursor-hover-item" data-image="img/gitedu.png">GitEdu</h3>
-                                <span class="project-line" data-i18n="projects.gitedu.line">…</span>
+                                <span class="project-line" data-i18n="projects.gitedu.line">Muestra qué hará cada comando de Git antes de ejecutarlo.</span>
                             </span>
                             <span class="project-tech"><i class="devicon-electron-original colored" role="img" aria-label="Electron" title="Electron"></i><i class="devicon-typescript-plain colored" role="img" aria-label="TypeScript" title="TypeScript"></i><i class="devicon-react-original colored" role="img" aria-label="React" title="React"></i><i class="fas fa-diagram-project" role="img" aria-label="React Flow" title="React Flow"></i></span>
                         </summary>
                         <div class="project-body">
-                            <p class="project-desc" data-i18n="projects.gitedu.desc">A desktop app that visualizes your local repositories as an interactive commit graph and — unlike most Git GUIs — shows the exact command it's about to run and its effect on the branch tree before running it. It even scripts interactive rebase with no terminal.</p>
+                            <p class="project-desc" data-i18n="projects.gitedu.desc">Una app de escritorio que visualiza tus repositorios locales como un grafo de commits interactivo y —a diferencia de la mayoría de GUIs de Git— muestra el comando exacto que va a ejecutar y su efecto en el árbol de ramas antes de lanzarlo. Incluso hace rebase interactivo sin terminal.</p>
                             <p class="project-stack">Electron · TypeScript · React · React Flow</p>
                         <div class="project-links">
                             <a href="https://github.com/Hermida95/gitedu" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository" title="Source Code"><i class="fab fa-github"></i></a>
@@ -652,16 +827,11 @@
 
         <section id="about" class="about">
             <div class="container">
-                <h2 class="section-title" data-i18n="about.title">About me<span
-                        class="dot">.</span></h2>
+                <h2 class="section-title" data-i18n="about.title">Sobre mí<span class="dot">.</span></h2>
                 <div class="about-grid">
                     <div class="about-text fade-in">
-                        <p data-i18n="about.p1">
-                            I'm a backend developer focused on <strong>Python (FastAPI/Django)</strong>. During my internship at <strong>Coinscrap Finance</strong> (fintech) I integrated <strong>LLMs in production</strong> in a real product environment. Before tech, I spent six years in retail, led teams and ran my own business — that experience gives me a read on business and customers that I bring to every system I build.
-                        </p>
-                        <p data-i18n="about.p3">
-                            <strong>Communication:</strong> with a background in Modern Languages Philology, I have a professional command of <strong>English</strong> and <strong>French</strong>. I translate technical concepts — backend, AI, DevOps — into business language, which is key when the person across the table isn't technical.
-                        </p>
+                        <p data-i18n="about.p1">Soy desarrollador de software y, antes de la tecnología, trabajé seis años en retail, lideré equipos y tuve mi propio negocio. Esa mezcla (saber construir de verdad y saber cómo funciona un negocio por dentro) es lo que hace que lo que entrego se use y dé resultados, en vez de quedarse en un cajón. He llevado <strong>IA a producción</strong> en el sector financiero, así que me manejo bien con datos sensibles y procesos que no admiten errores.</p>
+                        <p data-i18n="about.p3"><strong>Comunicación:</strong> vengo de la Filología de Lenguas Modernas y de años liderando equipos. Sé explicar lo técnico en lenguaje de negocio, y por eso mis formaciones se entienden y se aplican. Imparto formación en <strong>español o en inglés</strong>.</p>
                     </div>
                     <div class="about-profile fade-in">
                         <div class="image-wrapper">
@@ -682,15 +852,11 @@
         <section id="contact" class="contact">
             <div class="container">
                 <div class="contact-box fade-in">
-                    <h2 class="contact-title" data-i18n="contact.title">Let's build something solid<span
-                            class="dot">.</span></h2>
-                    <p class="contact-desc" data-i18n="contact.desc">
-                        I'm open to backend roles and to freelance AI-integration projects. Tell me what you're working on and we'll see if I can help.
-                    </p>
+                    <h2 class="contact-title" data-i18n="contact.title">¿Hablamos?<span class="dot">.</span></h2>
+                    <p class="contact-desc" data-i18n="contact.desc">Cuéntame qué proceso os está costando tiempo, qué te gustaría automatizar o qué formación necesita tu equipo. Si eres una consultora y buscas a alguien para formar a tus clientes o desarrollar soluciones con IA, también hablamos. Una llamada corta y vemos si tiene sentido, sin compromiso.</p>
                     <div class="contact-actions">
                         <a class="btn btn-primary btn-large btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo." data-i18n-attr="href:hero.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="contact.whatsapp">Escríbeme por WhatsApp</span></a>
-                        <a href="mailto:hermida95@gmail.com" class="btn btn-secondary btn-large" data-i18n="contact.btn">Get
-                            in Touch</a>
+                        <a href="mailto:hermida95@gmail.com" class="btn btn-secondary btn-large" data-i18n="contact.btn">Enviar un email</a>
                     </div>
                 </div>
             </div>
@@ -700,9 +866,7 @@
     <footer class="footer">
         <div class="container footer-container">
             <div class="brand">MGH<span class="dot">.</span></div>
-            <div class="copy" data-i18n="footer.copy">
-                &copy; <span id="year">2026</span> Miguel García Hermida
-            </div>
+            <div class="copy" data-i18n="footer.copy">&copy; <span id="year">2026</span> Miguel García Hermida</div>
             <div class="footer-links">
                 <a href="/cv" class="footer-cv">CV</a>
                 <a href="https://github.com/Hermida95" target="_blank" aria-label="GitHub"><i
