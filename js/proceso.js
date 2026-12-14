@@ -1,6 +1,6 @@
 /* =========================================================
    "Tu proceso, pieza a pieza": sección animada con scroll.
-   - Copy: js/proceso-config.js (único sitio con textos).
+   - Copy: js/proceso-config.js (único sitio con textos, en ES y EN).
    - Estilos: bloque 20 de style.css (".proc*").
    - Animación: anime.js 4.5.0 (vendor/anime.esm.min.js), cargado
      solo cuando la sección se acerca al viewport y solo si el
@@ -9,7 +9,21 @@
    - Sin anime (reduced motion o fallo de carga): las 4 escenas se
      pintan como bloques estáticos con el mismo contenido.
    ========================================================= */
-import { PROCESO as C } from './proceso-config.js';
+import { procesoTexto } from './proceso-config.js';
+
+// Idioma inicial: el mismo criterio que script.js (guardado o el del navegador).
+// Después, script.js avisa de cada cambio con el evento "langchange".
+function idiomaInicial() {
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'es' || saved === 'en') return saved;
+  } catch (e) { /* sin localStorage: se decide por el navegador */ }
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+  return /^(es|gl|ca|eu)\b/i.test(nav) ? 'es' : 'en';
+}
+
+let lang = idiomaInicial();
+let C = procesoTexto(lang);
 
 const ANIME_URL = new URL('../vendor/anime.esm.min.js', import.meta.url).href;
 const MQ_MOBILE = window.matchMedia('(max-width: 767px)');
@@ -439,6 +453,19 @@ export function initProceso(root) {
     setupTabs(root, state);
   };
 
+  // Cambio de idioma: se vuelve a pintar con los textos nuevos, en el mismo sector.
+  document.addEventListener('langchange', (e) => {
+    const next = e.detail && e.detail.lang;
+    if (!next || next === lang) return;
+    lang = next;
+    C = procesoTexto(lang);
+    if (root.classList.contains('proc--static')) { startStatic(); return; }
+    renderAnimated(root, state.sector);
+    setupTabs(root, state);
+    rebuildNow();
+  });
+  let rebuildNow = () => {};
+
   if (MQ_REDUCE.matches) { startStatic(); root.classList.add('is-ready'); return; }
 
   root.classList.add('proc--anim');
@@ -454,6 +481,7 @@ export function initProceso(root) {
     // ?procdebug en la URL expone la timeline para revisarla escena a escena.
     if (new URLSearchParams(location.search).has('procdebug')) window.__procTl = tl;
   };
+  rebuildNow = rebuild;
 
   // Carga diferida: anime.js solo cuando la sección está a ~600px.
   const io = new IntersectionObserver((entries) => {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-i18n-title="meta.title" data-i18n-desc="meta.desc">
 
 <head>
     <meta charset="UTF-8">
@@ -11,6 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Miguel García Hermida">
     <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_GB">
     <meta property="og:url" content="https://mhermida.vercel.app/">
     <meta property="og:title" content="Automatización y formación en IA para empresas · Miguel García Hermida">
     <meta property="og:description"
@@ -72,17 +73,14 @@
             <div class="logo">MGH<span class="dot">.</span></div>
             <nav class="nav-links">
                 <a href="#formacion" data-i18n="nav.training">Formación</a>
-                <a href="#automatizacion" data-lang-only="es">Automatización</a>
-                <a href="#servicios" data-lang-only="es">Servicios</a>
+                <a href="#automatizacion" data-i18n="nav.auto">Automatización</a>
+                <a href="#servicios" data-i18n="nav.services">Servicios</a>
                 <a href="#projects" data-i18n="nav.work">Work</a>
                 <a href="#about" data-i18n="nav.about">About</a>
-                <a href="/cv" data-i18n="nav.cv">CV</a>
             </nav>
             <div class="nav-actions">
                 <div class="lang-toggle-wrapper" role="group" aria-label="Select language">
                     <button class="lang-option" data-lang="en">EN</button>
-                    <span class="lang-sep" aria-hidden="true">/</span>
-                    <button class="lang-option" data-lang="fr">FR</button>
                     <span class="lang-sep" aria-hidden="true">/</span>
                     <button class="lang-option" data-lang="es">ES</button>
                 </div>
@@ -102,9 +100,8 @@
                     <div class="hero-id">
                         <h1 class="hero-name">Miguel Garcia Hermida<span class="dot">.</span></h1>
                         <div class="cta-group">
-                            <a class="btn btn-primary btn-whatsapp" data-lang-only="es" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo." target="_blank" rel="noopener noreferrer" data-i18n="hero.whatsapp"><i class="fab fa-whatsapp"></i> Escríbeme por WhatsApp</a>
-                            <a href="#formacion" class="btn btn-secondary" data-lang-only="es"><i class="fas fa-arrow-down"></i> Formación y servicios</a>
-                            <a href="/cv" class="btn btn-primary" data-lang-not="es" data-i18n="hero.cv" style="display:none">View CV</a>
+                            <a class="btn btn-primary btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo." data-i18n-attr="href:hero.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="hero.whatsapp">Escríbeme por WhatsApp</span></a>
+                            <a href="#formacion" class="btn btn-secondary"><i class="fas fa-arrow-down" aria-hidden="true"></i> <span data-i18n="hero.more">Formación y servicios</span></a>
                             <a href="https://github.com/Hermida95" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
@@ -118,36 +115,36 @@
                     </ul>
                     <figure class="hero-photo">
                         <img class="hero-photo-bg" src="img/hero/retrato.jpg" alt="" aria-hidden="true">
-                        <img src="img/hero/retrato.jpg" alt="Retrato de Miguel García Hermida" width="1254" height="1254" fetchpriority="high">
+                        <img src="img/hero/retrato.jpg" alt="Retrato de Miguel García Hermida" data-i18n-attr="alt:hero.photo.alt" width="1254" height="1254" fetchpriority="high">
                     </figure>
                 </div>
             </div>
         </section>
 
 <!-- =========================================================
-     PRUEBA SOCIAL (solo ES). Solo texto, sin logos.
+     PRUEBA SOCIAL (ES / EN, textos EN en script.js: trust.*). Solo texto, sin logos.
      Para pasar a logos: sustituye el contenido de .trust-mark
      de cada <li> por un <img> y, si quieres, quita el texto.
      ========================================================= -->
-        <section id="confianza" class="trust" data-lang-only="es">
+        <section id="confianza" class="trust">
             <div class="container">
-                <h2 class="trust-title">Han confiado en mí<span class="dot">.</span></h2>
+                <h2 class="trust-title" data-i18n="trust.title">Han confiado en mí<span class="dot">.</span></h2>
                 <ul class="trust-list">
                     <li class="trust-item">
                         <span class="trust-mark" aria-hidden="true"><i class="fas fa-handshake"></i></span>
-                        <span>Consultoras IT confían en mí para formar en IA a sus clientes.</span>
+                        <span data-i18n="trust.t1">Consultoras IT confían en mí para formar en IA a sus clientes.</span>
                     </li>
                     <li class="trust-item">
                         <span class="trust-mark" aria-hidden="true"><i class="fas fa-chalkboard-user"></i></span>
-                        <span>Formación en IA para un laboratorio de análisis, clínicas sanitarias y veterinarias, un despacho de abogados y un crematorio de animales, entre otros negocios.</span>
+                        <span data-i18n="trust.t2">Formación en IA para un laboratorio de análisis, clínicas sanitarias y veterinarias, un despacho de abogados y un crematorio de animales, entre otros negocios.</span>
                     </li>
                     <li class="trust-item">
                         <span class="trust-mark" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
-                        <span>Automatización de la atención al cliente por WhatsApp para clínicas, para que ningún paciente se quede sin respuesta, también fuera de horario.</span>
+                        <span data-i18n="trust.t3">Automatización de la atención al cliente por WhatsApp para clínicas, para que ningún paciente se quede sin respuesta, también fuera de horario.</span>
                     </li>
                     <li class="trust-item">
                         <span class="trust-mark" aria-hidden="true"><i class="fas fa-pen-ruler"></i></span>
-                        <span>Diseño y programación de webs para negocios, como la de <a href="https://clinicacarmelo.es" target="_blank" rel="noopener noreferrer">Clínica Carmelo</a>.</span>
+                        <span data-i18n="trust.t4">Diseño y programación de webs para negocios, como la de <a href="https://clinicacarmelo.es" target="_blank" rel="noopener noreferrer">Clínica Carmelo</a>.</span>
                     </li>
                 </ul>
             </div>
@@ -155,7 +152,7 @@
 <!-- ================= FIN PRUEBA SOCIAL ================= -->
 
 <!-- =========================================================
-     FORMACIÓN EN IA PARA EMPRESAS (ES / EN / FR).
+     FORMACIÓN EN IA PARA EMPRESAS (ES / EN).
      Textos en translations (training.*) de script.js; el ES
      también va aquí como valor por defecto. CSS: ".training*".
      ========================================================= -->
@@ -197,7 +194,7 @@
                                 <span class="sr-only" data-i18n="training.fact.btn">¿Cuánto tiempo ahorra la IA?</span>
                             </button>
                             <div class="fact-bubble" id="trainingFact" role="dialog" aria-labelledby="trainingFactTitle" hidden>
-                                <button type="button" class="fact-close" aria-label="Cerrar / Close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                                <button type="button" class="fact-close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                                 <p class="fact-title" id="trainingFactTitle" data-i18n="training.fact.title">¿Cuánto tiempo ahorra la IA?</p>
                                 <p class="fact-text" data-i18n="training.fact.text">Los profesionales que saben usar la IA en su trabajo tardan hasta un <strong>40% menos</strong> en redactar textos, informes y correos, y ahorran de media <strong>entre 40 minutos y 1 hora al día</strong>.</p>
                                 <p class="fact-close-line" data-i18n="training.fact.close">Con esta formación, tu equipo aprende a conseguir ese ahorro en su trabajo real.</p>
@@ -215,8 +212,7 @@
                 </div>
 
                 <div class="training-footer">
-                    <a class="btn btn-primary btn-large btn-whatsapp" data-lang-only="es" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20me%20interesa%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo.%20%C2%BFMe%20preparas%20un%20programa%3F" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Pide un programa para tu equipo</a>
-                    <a href="#contact" class="btn btn-primary btn-large" data-lang-not="es" data-i18n="training.cta" style="display:none">Request a programme for your team</a>
+                    <a class="btn btn-primary btn-large btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20me%20interesa%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo.%20%C2%BFMe%20preparas%20un%20programa%3F" data-i18n-attr="href:training.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="training.cta">Pide un programa para tu equipo</span></a>
                     <p class="training-proof" data-i18n="training.proof">Formación ya impartida a un laboratorio de análisis, clínicas sanitarias y veterinarias, un despacho de abogados, un crematorio de animales y otros negocios. Consultoras IT confían en mí para formar a sus clientes.</p>
                 </div>
             </div>
@@ -224,28 +220,26 @@
 <!-- ================= FIN FORMACIÓN ================= -->
 
 <!-- =========================================================
-     AUTOMATIZACIÓN: "No todo se arregla con IA" (solo ES).
+     AUTOMATIZACIÓN: "No todo se arregla con IA" (ES / EN: auto.*).
      El flujo de la derecha es un ejemplo animado: los pasos están
      en el HTML (se ven sin JS) y initAutoFlow() en script.js los
      revela uno a uno. CSS: ".auto*" en style.css.
      ========================================================= -->
-        <section id="automatizacion" class="auto" data-lang-only="es">
+        <section id="automatizacion" class="auto">
             <div class="container auto-grid">
                 <div class="auto-copy">
-                    <span class="auto-eyebrow">Soluciones para tu negocio</span>
-                    <h2 class="auto-title">No todo se arregla con IA<span class="dot">.</span></h2>
-                    <p class="auto-text">
+                    <span data-i18n="auto.eyebrow" class="auto-eyebrow">Soluciones para tu negocio</span>
+                    <h2 data-i18n="auto.title" class="auto-title">No todo se arregla con IA<span class="dot">.</span></h2>
+                    <p class="auto-text" data-i18n="auto.text">
                         Muchas tareas repetitivas se resuelven con un script sencillo o un flujo automatizado: más barato, más rápido y sin sorpresas. Uso IA donde de verdad aporta, como leer documentos, clasificar emails o responder con contexto.
                     </p>
-                    <p class="auto-punch">Tú pagas por el resultado, no por la tecnología de moda.</p>
+                    <p data-i18n="auto.punch" class="auto-punch">Tú pagas por el resultado, no por la tecnología de moda.</p>
                     <ul class="auto-points">
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Antes de construir nada, te digo qué conviene y qué no</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Conecto las herramientas que ya usáis: email, hojas de cálculo, CRM o agenda</li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i> Si no hace falta programar nada, también te lo digo</li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="auto.p1">Antes de construir nada, te digo qué conviene y qué no</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="auto.p2">Conecto las herramientas que ya usáis: email, hojas de cálculo, CRM o agenda</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="auto.p3">Si no hace falta programar nada, también te lo digo</span></li>
                     </ul>
-                    <a class="btn btn-primary btn-whatsapp"
-                        href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20tenemos%20un%20proceso%20que%20nos%20quita%20tiempo%20y%20me%20gustar%C3%ADa%20ver%20si%20se%20puede%20automatizar."
-                        target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Cuéntame tu proceso</a>
+                    <a class="btn btn-primary btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20tenemos%20un%20proceso%20que%20nos%20quita%20tiempo%20y%20me%20gustar%C3%ADa%20ver%20si%20se%20puede%20automatizar." data-i18n-attr="href:auto.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="auto.cta">Cuéntame tu proceso</span></a>
                 </div>
 
                 <div class="auto-stage">
@@ -253,8 +247,8 @@
                         <figcaption class="auto-flow-head">
                             <span class="auto-flow-icon" aria-hidden="true"><i class="fas fa-file-invoice"></i></span>
                             <span>
-                                <strong id="autoFlowTitle">Ejemplo: facturas que llegan por email</strong>
-                                <span>Seis pasos, solo uno con IA</span>
+                                <strong data-i18n="auto.flow.title" id="autoFlowTitle">Ejemplo: facturas que llegan por email</strong>
+                                <span data-i18n="auto.flow.sub">Seis pasos, solo uno con IA</span>
                             </span>
                         </figcaption>
 
@@ -270,22 +264,22 @@
                                     <div class="af-scene af-mail" data-scene="1">
                                         <div class="af-mail-row is-new">
                                             <span class="af-avatar">SR</span>
-                                            <span class="af-mail-main"><strong>Suministros Rías Baixas</strong><span>Factura F-2026-118 de diciembre</span></span>
+                                            <span class="af-mail-main"><strong>Suministros Rías Baixas</strong><span data-i18n="auto.mail.s1">Factura F-2026-118 de diciembre</span></span>
                                             <span class="af-chip"><i class="fas fa-file-pdf"></i> PDF</span>
                                         </div>
                                         <div class="af-mail-row">
                                             <span class="af-avatar">AG</span>
-                                            <span class="af-mail-main"><strong>Asesoría Gómez</strong><span>Resumen del trimestre</span></span>
+                                            <span class="af-mail-main"><strong>Asesoría Gómez</strong><span data-i18n="auto.mail.s2">Resumen del trimestre</span></span>
                                         </div>
                                         <div class="af-mail-row">
                                             <span class="af-avatar">LM</span>
-                                            <span class="af-mail-main"><strong>Laura Méndez</strong><span>Reunión del jueves</span></span>
+                                            <span class="af-mail-main"><strong>Laura Méndez</strong><span data-i18n="auto.mail.s3">Reunión del jueves</span></span>
                                         </div>
                                     </div>
                                     <!-- 2. Carpeta -->
                                     <div class="af-scene af-drive" data-scene="2">
-                                        <p class="af-path"><i class="fas fa-folder"></i> Facturas <i class="fas fa-chevron-right"></i> Suministros Rías Baixas</p>
-                                        <div class="af-file is-new"><i class="fas fa-file-pdf"></i><span>F-2026-118.pdf</span><em>Guardado</em></div>
+                                        <p class="af-path"><i class="fas fa-folder"></i> <span data-i18n="auto.folder">Facturas</span> <i class="fas fa-chevron-right"></i> Suministros Rías Baixas</p>
+                                        <div class="af-file is-new"><i class="fas fa-file-pdf"></i><span>F-2026-118.pdf</span><em data-i18n="auto.saved">Guardado</em></div>
                                         <div class="af-file"><i class="fas fa-file-pdf"></i><span>F-2026-097.pdf</span></div>
                                         <div class="af-file"><i class="fas fa-file-pdf"></i><span>F-2026-071.pdf</span></div>
                                     </div>
@@ -302,23 +296,23 @@
                                             <span class="af-scan"></span>
                                         </div>
                                         <dl class="af-fields">
-                                            <div><dt>Proveedor</dt><dd>Suministros Rías Baixas</dd></div>
-                                            <div><dt>Fecha</dt><dd>03/12/2026</dd></div>
-                                            <div><dt>Base</dt><dd>412,00 €</dd></div>
-                                            <div><dt>IVA 21%</dt><dd>86,52 €</dd></div>
+                                            <div><dt data-i18n="auto.f.supplier">Proveedor</dt><dd>Suministros Rías Baixas</dd></div>
+                                            <div><dt data-i18n="auto.f.date">Fecha</dt><dd>03/12/2026</dd></div>
+                                            <div><dt data-i18n="auto.f.net">Base</dt><dd>412,00 €</dd></div>
+                                            <div><dt data-i18n="auto.f.vat">IVA 21%</dt><dd>86,52 €</dd></div>
                                             <div><dt>Total</dt><dd>498,52 €</dd></div>
                                         </dl>
-                                        <p class="af-check"><i class="fas fa-circle-check"></i> 412,00 + 86,52 = 498,52. Cuadra.</p>
+                                        <p class="af-check"><i class="fas fa-circle-check"></i> <span data-i18n="auto.check">412,00 + 86,52 = 498,52. Cuadra.</span></p>
                                     </div>
                                     <!-- 5 y 6. Hoja de cálculo y aviso -->
                                     <div class="af-scene af-sheet" data-scene="5 6">
                                         <div class="af-table">
-                                            <div class="af-tr af-th"><span>Fecha</span><span>Proveedor</span><span>Total</span></div>
+                                            <div class="af-tr af-th"><span data-i18n="auto.f.date">Fecha</span><span data-i18n="auto.f.supplier">Proveedor</span><span>Total</span></div>
                                             <div class="af-tr"><span>18/11</span><span>Papelería Lérez</span><span>64,90 €</span></div>
                                             <div class="af-tr"><span>27/11</span><span>Limpiezas Morrazo</span><span>230,00 €</span></div>
                                             <div class="af-tr is-new"><span>03/12</span><span>Suministros Rías Baixas</span><span>498,52 €</span></div>
                                         </div>
-                                        <div class="af-toast"><i class="fas fa-bell"></i><span>Si una factura no cuadra, te aviso para revisarla.</span></div>
+                                        <div class="af-toast"><i class="fas fa-bell"></i><span data-i18n="auto.toast">Si una factura no cuadra, te aviso para revisarla.</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -331,41 +325,39 @@
                         </div>
 
                         <ol class="auto-steps" id="autoSteps">
-                            <li class="auto-step"><span class="auto-step-text">Llega un email con una factura en PDF</span><span class="auto-tag">Automático</span></li>
-                            <li class="auto-step"><span class="auto-step-text">El PDF se guarda en la carpeta del proveedor</span><span class="auto-tag">Automático</span></li>
-                            <li class="auto-step is-ai"><span class="auto-step-text">Se leen proveedor, fecha e importes del PDF</span><span class="auto-tag">IA</span></li>
-                            <li class="auto-step"><span class="auto-step-text">Se comprueba que los importes cuadran</span><span class="auto-tag">Automático</span></li>
-                            <li class="auto-step"><span class="auto-step-text">Se añade una fila a tu hoja de cálculo</span><span class="auto-tag">Automático</span></li>
-                            <li class="auto-step"><span class="auto-step-text">Si algo no cuadra, te avisa para revisarlo</span><span class="auto-tag">Automático</span></li>
+                            <li class="auto-step"><span class="auto-step-text" data-i18n="auto.s1">Llega un email con una factura en PDF</span><span class="auto-tag" data-i18n="auto.tag.auto">Automático</span></li>
+                            <li class="auto-step"><span class="auto-step-text" data-i18n="auto.s2">El PDF se guarda en la carpeta del proveedor</span><span class="auto-tag" data-i18n="auto.tag.auto">Automático</span></li>
+                            <li class="auto-step is-ai"><span class="auto-step-text" data-i18n="auto.s3">Se leen proveedor, fecha e importes del PDF</span><span class="auto-tag" data-i18n="auto.tag.ai">IA</span></li>
+                            <li class="auto-step"><span class="auto-step-text" data-i18n="auto.s4">Se comprueba que los importes cuadran</span><span class="auto-tag" data-i18n="auto.tag.auto">Automático</span></li>
+                            <li class="auto-step"><span class="auto-step-text" data-i18n="auto.s5">Se añade una fila a tu hoja de cálculo</span><span class="auto-tag" data-i18n="auto.tag.auto">Automático</span></li>
+                            <li class="auto-step"><span class="auto-step-text" data-i18n="auto.s6">Si algo no cuadra, te avisa para revisarlo</span><span class="auto-tag" data-i18n="auto.tag.auto">Automático</span></li>
                         </ol>
-                        <p class="auto-result"><i class="fas fa-circle-check" aria-hidden="true"></i> Facturas en la hoja sin teclear nada a mano</p>
+                        <p class="auto-result"><i class="fas fa-circle-check" aria-hidden="true"></i> <span data-i18n="auto.result">Facturas en la hoja sin teclear nada a mano</span></p>
                     </figure>
-                    <button class="auto-replay" id="autoReplay" type="button"><i class="fas fa-rotate-right" aria-hidden="true"></i> Ver de nuevo</button>
-                    <p class="auto-note">Ejemplo con datos ficticios, basado en un agente de lectura de facturas que he desarrollado.</p>
+                    <button class="auto-replay" id="autoReplay" type="button"><i class="fas fa-rotate-right" aria-hidden="true"></i> <span data-i18n="auto.replay">Ver de nuevo</span></button>
+                    <p data-i18n="auto.note" class="auto-note">Ejemplo con datos ficticios, basado en un agente de lectura de facturas que he desarrollado.</p>
                 </div>
             </div>
         </section>
 <!-- ================= FIN AUTOMATIZACIÓN ================= -->
 
         <!-- =========================================================
-     TU PROCESO, PIEZA A PIEZA (solo ES). Se monta desde js/proceso.js;
+     TU PROCESO, PIEZA A PIEZA (ES / EN). Se monta desde js/proceso.js;
      textos, sectores y CTA en js/proceso-config.js; estilos en el
      bloque 20 de style.css. Para quitarla: borra esta sección y su <script>.
      ========================================================= -->
-        <section id="proceso" class="proc" data-lang-only="es" data-proceso aria-labelledby="procTitle"></section>
+        <section id="proceso" class="proc" data-proceso aria-labelledby="procTitle"></section>
 
         <!-- =========================================================
-     SERVICIOS — sección de ventas (solo ES, oculta en EN/FR).
+     SERVICIOS: sección de ventas (ES / EN: svc.*).
      Para quitarla: borra este bloque, el CSS ".freelance*" en
      style.css y, si procede, el enlace del nav a #servicios.
      ========================================================= -->
-        <section id="servicios" class="freelance" data-lang-only="es">
+        <section id="servicios" class="freelance">
             <div class="container">
-                <span class="freelance-eyebrow">Servicios</span>
-                <h2 class="freelance-title">
-                    Lo que puedo hacer por tu negocio.
-                </h2>
-                <p class="freelance-credibility">
+                <span data-i18n="svc.eyebrow" class="freelance-eyebrow">Servicios</span>
+                <h2 class="freelance-title" data-i18n="svc.title">Lo que puedo hacer por tu negocio.</h2>
+                <p class="freelance-credibility" data-i18n="svc.cred">
                     Trabajo directamente con empresas y también como apoyo para <strong>consultoras</strong>: formación en IA para sus clientes, automatizaciones y desarrollo a medida. Soy desarrollador de software y antes dirigí equipos, así que entiendo de negocio, no solo de código.
                 </p>
 
@@ -374,81 +366,79 @@
                         <summary>
                             <i class="fas fa-chalkboard-user service-icon" aria-hidden="true"></i>
                             <span class="service-head">
-                                <h3 class="service-title">Formación en IA para equipos</h3>
-                                <span class="service-line">Tu equipo usando la IA en su trabajo diario.</span>
+                                <h3 class="service-title" data-i18n="svc.s1.title">Formación en IA para equipos</h3>
+                                <span class="service-line" data-i18n="svc.s1.line">Tu equipo usando la IA en su trabajo diario.</span>
                             </span>
                         </summary>
-                        <p class="service-body">Sesiones prácticas en directo para equipos no técnicos, con herramientas como ChatGPT, Claude o Copilot, casos reales de tu empresa y sin tecnicismos. <a href="#formacion">Ver formato y temario</a>.</p>
+                        <p class="service-body" data-i18n="svc.s1.body">Sesiones prácticas en directo para equipos no técnicos, con herramientas como ChatGPT, Claude o Copilot, casos reales de tu empresa y sin tecnicismos. <a href="#formacion">Ver formato y temario</a>.</p>
                     </details>
                     <details class="service">
                         <summary>
                             <i class="fas fa-diagram-project service-icon" aria-hidden="true"></i>
                             <span class="service-head">
-                                <h3 class="service-title">Automatizaciones a medida</h3>
-                                <span class="service-line">Conecto tus herramientas y elimino trabajo manual.</span>
+                                <h3 class="service-title" data-i18n="svc.s2.title">Automatizaciones a medida</h3>
+                                <span class="service-line" data-i18n="svc.s2.line">Conecto tus herramientas y elimino trabajo manual.</span>
                             </span>
                         </summary>
-                        <p class="service-body">Conecto tu email, agenda, CRM, hoja de cálculo o WhatsApp y quito el trabajo repetitivo que os come horas cada semana. Con un script o un flujo automatizado cuando basta, y con IA solo donde aporta. <a href="#automatizacion">Ver un ejemplo</a>.</p>
+                        <p class="service-body" data-i18n="svc.s2.body">Conecto tu email, agenda, CRM, hoja de cálculo o WhatsApp y quito el trabajo repetitivo que os come horas cada semana. Con un script o un flujo automatizado cuando basta, y con IA solo donde aporta. <a href="#automatizacion">Ver un ejemplo</a>.</p>
                     </details>
                     <details class="service">
                         <summary>
                             <i class="fas fa-magnifying-glass service-icon" aria-hidden="true"></i>
                             <span class="service-head">
-                                <h3 class="service-title">Diagnóstico y solución con IA</h3>
-                                <span class="service-line">Me cuentas qué falla y te digo cómo resolverlo.</span>
+                                <h3 class="service-title" data-i18n="svc.s3.title">Diagnóstico y solución con IA</h3>
+                                <span class="service-line" data-i18n="svc.s3.line">Me cuentas qué falla y te digo cómo resolverlo.</span>
                             </span>
                         </summary>
-                        <p class="service-body">Me cuentas qué tarea os quita tiempo o qué proceso falla. Lo analizo y te propongo una solución concreta: una automatización, una integración con IA o una herramienta que ya existe, si es mejor opción. Si no hace falta programar nada, te lo digo.</p>
+                        <p class="service-body" data-i18n="svc.s3.body">Me cuentas qué tarea os quita tiempo o qué proceso falla. Lo analizo y te propongo una solución concreta: una automatización, una integración con IA o una herramienta que ya existe, si es mejor opción. Si no hace falta programar nada, te lo digo.</p>
                     </details>
                     <details class="service">
                         <summary>
                             <i class="fas fa-file-invoice service-icon" aria-hidden="true"></i>
                             <span class="service-head">
-                                <h3 class="service-title">Lectura de documentos con IA</h3>
-                                <span class="service-line">Facturas y albaranes en PDF, convertidos en datos.</span>
+                                <h3 class="service-title" data-i18n="svc.s4.title">Lectura de documentos con IA</h3>
+                                <span class="service-line" data-i18n="svc.s4.line">Facturas y albaranes en PDF, convertidos en datos.</span>
                             </span>
                         </summary>
-                        <p class="service-body">Datos estructurados y validados, listos para tu hoja de cálculo. Se acabó teclear a mano.</p>
+                        <p class="service-body" data-i18n="svc.s4.body">Datos estructurados y validados, listos para tu hoja de cálculo. Se acabó teclear a mano.</p>
                     </details>
                     <details class="service">
                         <summary>
                             <i class="fas fa-laptop-code service-icon" aria-hidden="true"></i>
                             <span class="service-head">
-                                <h3 class="service-title">Software a medida</h3>
-                                <span class="service-line">Backend, API o aplicación completa, hecha para ti.</span>
+                                <h3 class="service-title" data-i18n="svc.s5.title">Software a medida</h3>
+                                <span class="service-line" data-i18n="svc.s5.line">Backend, API o aplicación completa, hecha para ti.</span>
                             </span>
                         </summary>
-                        <p class="service-body">¿Necesitas algo que ninguna herramienta de estantería te da? Soy desarrollador de software: la programo desde cero y te la dejo funcionando.</p>
+                        <p class="service-body" data-i18n="svc.s5.body">¿Necesitas algo que ninguna herramienta de estantería te da? Soy desarrollador de software: la programo desde cero y te la dejo funcionando.</p>
                     </details>
                     <details class="service">
                         <summary>
                             <i class="fas fa-window-maximize service-icon" aria-hidden="true"></i>
                             <span class="service-head">
-                                <h3 class="service-title">Webs y aplicaciones para negocios</h3>
-                                <span class="service-line">Webs que traen contactos y herramientas internas.</span>
+                                <h3 class="service-title" data-i18n="svc.s6.title">Webs y aplicaciones para negocios</h3>
+                                <span class="service-line" data-i18n="svc.s6.line">Webs que traen contactos y herramientas internas.</span>
                             </span>
                         </summary>
-                        <p class="service-body">Webs corporativas, landings pensadas para conseguir contactos y herramientas internas a medida para tu equipo. Caso real: <a href="https://clinicacarmelo.es" target="_blank" rel="noopener noreferrer">Clínica Carmelo</a>, la web de una clínica veterinaria de Ribadumia (Pontevedra), hecha con WordPress y Elementor.</p>
+                        <p class="service-body" data-i18n="svc.s6.body">Webs corporativas, landings pensadas para conseguir contactos y herramientas internas a medida para tu equipo. Caso real: <a href="https://clinicacarmelo.es" target="_blank" rel="noopener noreferrer">Clínica Carmelo</a>, la web de una clínica veterinaria de Ribadumia (Pontevedra), hecha con WordPress y Elementor.</p>
                     </details>
                 </div>
 
                 <div class="freelance-includes">
-                    <h3 class="freelance-includes-title">Qué incluye trabajar conmigo</h3>
+                    <h3 data-i18n="svc.inc.title" class="freelance-includes-title">Qué incluye trabajar conmigo</h3>
                     <ul class="freelance-includes-list">
-                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Funcionando de verdad:</strong> puesto en marcha con tus datos, no una prueba.</span></li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Vigilado:</strong> si algo falla, me entero y lo arreglo.</span></li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Datos sensibles con cuidado:</strong> sin exponer información privada y conforme al RGPD.</span></li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Todo explicado:</strong> te dejo documentación y formación para que tu equipo lo use y lo mantenga.</span></li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>Mantenimiento mensual opcional:</strong> revisiones, ajustes y soporte continuo.</span></li>
-                        <li><i class="fas fa-check" aria-hidden="true"></i><span><strong>La herramienta adecuada:</strong> IA donde aporta y automatización sencilla donde basta.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="svc.inc1"><strong>Funcionando de verdad:</strong> puesto en marcha con tus datos, no una prueba.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="svc.inc2"><strong>Vigilado:</strong> si algo falla, me entero y lo arreglo.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="svc.inc3"><strong>Datos sensibles con cuidado:</strong> sin exponer información privada y conforme al RGPD.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="svc.inc4"><strong>Todo explicado:</strong> te dejo documentación y formación para que tu equipo lo use y lo mantenga.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="svc.inc5"><strong>Mantenimiento mensual opcional:</strong> revisiones, ajustes y soporte continuo.</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="svc.inc6"><strong>La herramienta adecuada:</strong> IA donde aporta y automatización sencilla donde basta.</span></li>
                     </ul>
                 </div>
 
                 <div class="freelance-cta">
-                    <a class="btn btn-primary btn-large btn-whatsapp"
-                        href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tus%20servicios%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA."
-                        target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Escríbeme por WhatsApp</a>
-                    <p class="freelance-cta-note">
+                    <a class="btn btn-primary btn-large btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tus%20servicios%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA." data-i18n-attr="href:svc.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="hero.whatsapp">Escríbeme por WhatsApp</span></a>
+                    <p class="freelance-cta-note" data-i18n="svc.note">
                         Cuéntame qué proceso os está costando tiempo o qué formación necesita tu equipo. En una llamada corta vemos si tiene sentido, sin compromiso.
                     </p>
                 </div>
@@ -469,40 +459,40 @@
 
                 <div class="projects-list-pure">
 
-                    <!-- Proyectos para clientes (solo ES) -->
-                    <div class="project-group" data-lang-only="es">
-                        <h3 class="project-group-title">Proyectos para clientes</h3>
-                        <p class="project-group-intro">Trabajo hecho para empresas reales: formaciones impartidas y proyectos en uso.</p>
+                    <!-- Proyectos para clientes (ES / EN: proj.*) -->
+                    <div class="project-group">
+                        <h3 data-i18n="proj.clients.title" class="project-group-title">Proyectos para clientes</h3>
+                        <p data-i18n="proj.clients.intro" class="project-group-intro">Trabajo hecho para empresas reales: formaciones impartidas y proyectos en uso.</p>
 
                         <details class="project-row fade-in">
                             <summary>
                                 <span class="project-row-info">
-                                    <span class="project-overline">Formación en IA · Laboratorio de análisis</span>
-                                    <h3 class="project-title">Curso de Microsoft 365 Copilot</h3>
-                                    <span class="project-line">Curso para el equipo de un laboratorio, a través de una consultora IT.</span>
+                                    <span data-i18n="proj.c1.overline" class="project-overline">Formación en IA · Laboratorio de análisis</span>
+                                    <h3 data-i18n="proj.c1.title" class="project-title">Curso de Microsoft 365 Copilot</h3>
+                                    <span data-i18n="proj.c1.line" class="project-line">Curso para el equipo de un laboratorio, a través de una consultora IT.</span>
                                 </span>
-                                <span class="project-tech"><i class="fab fa-microsoft" role="img" aria-label="Microsoft 365" title="Microsoft 365"></i><i class="fas fa-chalkboard-user" role="img" aria-label="Formación en directo" title="Formación en directo"></i></span>
+                                <span class="project-tech"><i class="fab fa-microsoft" role="img" aria-label="Microsoft 365" title="Microsoft 365"></i><i class="fas fa-chalkboard-user" role="img" aria-label="Formación en directo" title="Formación en directo" data-i18n-attr="aria-label:proj.c1.live;title:proj.c1.live"></i></span>
                             </summary>
                             <div class="project-body">
-                                <p class="project-desc">Cinco sesiones en directo por Teams para que el equipo de un laboratorio de análisis use Microsoft 365 Copilot en su trabajo diario: uso seguro, correo y documentos, datos e informes, reuniones y casos reales del propio laboratorio. Cada sesión incluye un ejercicio práctico, y al final cada asistente recibe una guía-resumen en PDF.</p>
-                                <p class="project-stack">Microsoft 365 Copilot · Teams · Encargo de una consultora IT</p>
+                                <p data-i18n="proj.c1.desc" class="project-desc">Cinco sesiones en directo por Teams para que el equipo de un laboratorio de análisis use Microsoft 365 Copilot en su trabajo diario: uso seguro, correo y documentos, datos e informes, reuniones y casos reales del propio laboratorio. Cada sesión incluye un ejercicio práctico, y al final cada asistente recibe una guía-resumen en PDF.</p>
+                                <p data-i18n="proj.c1.stack" class="project-stack">Microsoft 365 Copilot · Teams · Encargo de una consultora IT</p>
                             </div>
                         </details>
 
                         <details class="project-row fade-in">
                             <summary>
                                 <span class="project-row-info">
-                                    <span class="project-overline">Web corporativa · Clínica veterinaria</span>
+                                    <span data-i18n="proj.c2.overline" class="project-overline">Web corporativa · Clínica veterinaria</span>
                                     <h3 class="project-title">Clínica Carmelo</h3>
-                                    <span class="project-line">Web para una clínica veterinaria de Ribadumia (Pontevedra).</span>
+                                    <span data-i18n="proj.c2.line" class="project-line">Web para una clínica veterinaria de Ribadumia (Pontevedra).</span>
                                 </span>
                                 <span class="project-tech"><i class="devicon-wordpress-plain colored" role="img" aria-label="WordPress" title="WordPress"></i><i class="devicon-docker-plain colored" role="img" aria-label="Docker" title="Docker"></i></span>
                             </summary>
                             <div class="project-body">
-                                <p class="project-desc">Web corporativa de una clínica veterinaria de Ribadumia (Pontevedra). Desarrollada en local con Docker y publicada en el hosting y el dominio de la propia clínica.</p>
-                                <p class="project-stack">WordPress · Elementor · Docker (entorno local)</p>
+                                <p data-i18n="proj.c2.desc" class="project-desc">Web corporativa de una clínica veterinaria de Ribadumia (Pontevedra). Desarrollada en local con Docker y publicada en el hosting y el dominio de la propia clínica.</p>
+                                <p data-i18n="proj.c2.stack" class="project-stack">WordPress · Elementor · Docker (entorno local)</p>
                             <div class="project-links">
-                                <a href="https://clinicacarmelo.es" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Ver la web de Clínica Carmelo" title="Ver web"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://clinicacarmelo.es" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Ver la web de Clínica Carmelo" title="Ver web" data-i18n-attr="aria-label:proj.c2.link;title:proj.c2.linkshort"><i class="fas fa-arrow-up-right-from-square"></i></a>
                             </div>
                             </div>
                         </details>
@@ -604,48 +594,48 @@
         </section>
 
 <!-- =========================================================
-     FAQ — dudas frecuentes (solo ES, oculta en EN/FR).
+     FAQ: dudas frecuentes (ES / EN: faq.*).
      Acordeón nativo con <details>, sin JS.
      ========================================================= -->
-        <section id="faq" class="faq" data-lang-only="es">
+        <section id="faq" class="faq">
             <div class="container">
-                <h2 class="section-title">Dudas frecuentes<span class="dot">.</span></h2>
+                <h2 data-i18n="faq.title" class="section-title">Dudas frecuentes<span class="dot">.</span></h2>
                 <div class="faq-list">
                     <details class="faq-item">
-                        <summary>¿Cuánto cuesta?</summary>
-                        <p>Depende del alcance. Suele ser un pago único por el proyecto y, si quieres, una cuota mensual de mantenimiento. Lo hablamos en una llamada corta y te doy un número claro, sin sorpresas.</p>
+                        <summary data-i18n="faq.q1">¿Cuánto cuesta?</summary>
+                        <p data-i18n="faq.a1">Depende del alcance. Suele ser un pago único por el proyecto y, si quieres, una cuota mensual de mantenimiento. Lo hablamos en una llamada corta y te doy un número claro, sin sorpresas.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Cuánto se tarda?</summary>
-                        <p>Una automatización sencilla puede estar funcionando en 1-2 semanas, y una formación se organiza en cuanto cerramos fechas y temario. Los proyectos más grandes, algo más. Te doy un plazo concreto antes de empezar.</p>
+                        <summary data-i18n="faq.q2">¿Cuánto se tarda?</summary>
+                        <p data-i18n="faq.a2">Una automatización sencilla puede estar funcionando en 1-2 semanas, y una formación se organiza en cuanto cerramos fechas y temario. Los proyectos más grandes, algo más. Te doy un plazo concreto antes de empezar.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Es seguro con mis datos y los de mis pacientes o clientes?</summary>
-                        <p>Sí. Trabajo conforme al RGPD, sin exponer información sensible. He desarrollado software en una empresa del sector financiero, un entorno donde con los datos no se juega.</p>
+                        <summary data-i18n="faq.q3">¿Es seguro con mis datos y los de mis pacientes o clientes?</summary>
+                        <p data-i18n="faq.a3">Sí. Trabajo conforme al RGPD, sin exponer información sensible. He desarrollado software en una empresa del sector financiero, un entorno donde con los datos no se juega.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>No tengo ni idea de tecnología, ¿es un problema?</summary>
-                        <p>Para nada. Me encargo yo de todo y te lo dejo funcionando y documentado. Tú solo tienes que contarme cómo funciona tu negocio.</p>
+                        <summary data-i18n="faq.q4">No tengo ni idea de tecnología, ¿es un problema?</summary>
+                        <p data-i18n="faq.a4">Para nada. Me encargo yo de todo y te lo dejo funcionando y documentado. Tú solo tienes que contarme cómo funciona tu negocio.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Funciona con las herramientas que ya uso?</summary>
-                        <p>Sí. Me integro con lo que ya tienes: tu email, tu agenda, tu CRM, tu hoja de cálculo o Microsoft 365. No hace falta cambiar de sistema.</p>
+                        <summary data-i18n="faq.q5">¿Funciona con las herramientas que ya uso?</summary>
+                        <p data-i18n="faq.a5">Sí. Me integro con lo que ya tienes: tu email, tu agenda, tu CRM, tu hoja de cálculo o Microsoft 365. No hace falta cambiar de sistema.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Tienes clientes o referencias?</summary>
-                        <p>Sí. Consultoras IT confían en mí para formar a sus clientes; por ejemplo, he impartido un curso de Microsoft 365 Copilot para un laboratorio de análisis. También he formado en IA a clínicas sanitarias y veterinarias, un despacho de abogados y un crematorio de animales, entre otros negocios, he hecho la web de Clínica Carmelo y he automatizado la atención al cliente de una clínica. Más arriba tienes además mis proyectos propios.</p>
+                        <summary data-i18n="faq.q6">¿Tienes clientes o referencias?</summary>
+                        <p data-i18n="faq.a6">Sí. Consultoras IT confían en mí para formar a sus clientes; por ejemplo, he impartido un curso de Microsoft 365 Copilot para un laboratorio de análisis. También he formado en IA a clínicas sanitarias y veterinarias, un despacho de abogados y un crematorio de animales, entre otros negocios, he hecho la web de Clínica Carmelo y he automatizado la atención al cliente de una clínica. Más arriba tienes además mis proyectos propios.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Qué pasa cuando lo entregas?</summary>
-                        <p>Te queda funcionando y documentado, y tu equipo puede mantenerlo. Si lo prefieres, me quedo con una cuota mensual para mejoras y soporte.</p>
+                        <summary data-i18n="faq.q7">¿Qué pasa cuando lo entregas?</summary>
+                        <p data-i18n="faq.a7">Te queda funcionando y documentado, y tu equipo puede mantenerlo. Si lo prefieres, me quedo con una cuota mensual para mejoras y soporte.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Trabajas con consultoras?</summary>
-                        <p>Sí. Puedo formar en IA a vuestros clientes, desarrollar automatizaciones o software a medida para un proyecto concreto, o ser vuestro apoyo técnico cuando un cliente pide algo con IA. Hablamos de cómo encajarlo en vuestra forma de trabajar.</p>
+                        <summary data-i18n="faq.q8">¿Trabajas con consultoras?</summary>
+                        <p data-i18n="faq.a8">Sí. Puedo formar en IA a vuestros clientes, desarrollar automatizaciones o software a medida para un proyecto concreto, o ser vuestro apoyo técnico cuando un cliente pide algo con IA. Hablamos de cómo encajarlo en vuestra forma de trabajar.</p>
                     </details>
                     <details class="faq-item">
-                        <summary>¿Todo lo resuelves con IA?</summary>
-                        <p>No. Si una tarea se resuelve con un script o un flujo automatizado, es más barato y más fiable, y es lo que te propongo. La IA la uso donde aporta de verdad. Y como soy desarrollador de software, también puedo construir backends, APIs y aplicaciones completas.</p>
+                        <summary data-i18n="faq.q9">¿Todo lo resuelves con IA?</summary>
+                        <p data-i18n="faq.a9">No. Si una tarea se resuelve con un script o un flujo automatizado, es más barato y más fiable, y es lo que te propongo. La IA la uso donde aporta de verdad. Y como soy desarrollador de software, también puedo construir backends, APIs y aplicaciones completas.</p>
                     </details>
                 </div>
             </div>
@@ -667,7 +657,7 @@
                     </div>
                     <div class="about-profile fade-in">
                         <div class="image-wrapper">
-                            <img src="img/hero/foto-5.jpg" alt="Miguel García Hermida en una cima de montaña con su perro" class="profile-img" width="1050" height="1400" loading="lazy">
+                            <img src="img/hero/foto-5.jpg" alt="Miguel García Hermida en una cima de montaña con su perro" data-i18n-attr="alt:about.photo.alt" class="profile-img" width="1050" height="1400" loading="lazy">
                         </div>
                         <div class="social-links">
                             <a href="https://github.com/Hermida95" target="_blank" aria-label="GitHub"><i
@@ -690,9 +680,7 @@
                         I'm open to backend roles and to freelance AI-integration projects. Tell me what you're working on and we'll see if I can help.
                     </p>
                     <div class="contact-actions">
-                        <a class="btn btn-primary btn-large btn-whatsapp"
-                            href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo."
-                            target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> <span data-i18n="contact.whatsapp">WhatsApp</span></a>
+                        <a class="btn btn-primary btn-large btn-whatsapp" href="https://wa.me/34626356949?text=Hola%20Miguel%2C%20he%20visto%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto%20o%20una%20formaci%C3%B3n%20en%20IA%20para%20mi%20equipo." data-i18n-attr="href:hero.wa.href" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> <span data-i18n="contact.whatsapp">Escríbeme por WhatsApp</span></a>
                         <a href="mailto:hermida95@gmail.com" class="btn btn-secondary btn-large" data-i18n="contact.btn">Get
                             in Touch</a>
                     </div>

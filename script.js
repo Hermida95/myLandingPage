@@ -4,11 +4,15 @@
  * Clean Code Implementation for Miguel Garcia Hermida Portfolio
  * Features: OOP architecture, Theme Management, Intersection Observer, i18n, Interactive Hover Effects
  *
- * Language model:
- *  - Default language is Spanish (sales-first, target market = Spain).
- *  - The sales content (Servicios, FAQ, sales hero copy) is Spanish-only and
- *    hardcoded in index.html; elements tagged data-lang-only="es" are shown only
- *    when the active language is Spanish, so EN/FR render a clean technical portfolio.
+ * Language model (ES / EN, same content in both):
+ *  - Spanish is written directly in index.html and is the default. Every
+ *    translatable element carries data-i18n="key" (innerHTML) and, for
+ *    attributes, data-i18n-attr="href:key;alt:key". The English text lives in
+ *    translations.en. If a key is missing in translations.es, the original
+ *    Spanish from the HTML is restored, so Spanish is written only once.
+ *  - First visit: Spanish if the browser is in es/gl/ca/eu, English otherwise.
+ *  - Each language change fires a "langchange" event on document
+ *    (js/proceso.js listens to it to redraw its section).
  */
 
 // Translations Dictionary
@@ -18,21 +22,21 @@ const translations = {
     "nav.work": "Work",
     "nav.cv": "CV",
     "nav.contact": "Contact",
-    "hero.role": "Software developer",
+    "hero.role": "AI training and&nbsp;automation for businesses",
     "hero.cv": "View CV",
-    "hero.chip1": "Python / FastAPI",
-    "hero.chip2": "Applied AI",
-    "hero.chip3": "Business mindset",
+    "hero.chip1": "AI training",
+    "hero.chip2": "Automations",
+    "hero.chip3": "Custom software",
     "hero.subtitle": "Backend Developer — Python · LLMs in production · Cloud.",
-    "hero.desc": "I design and build backends in Python (FastAPI/Django) and take LLMs to production: robust APIs and Docker deployments. I come from six years in retail, where I led teams and ran my own business, so I build with the business — and whoever will use it — in mind. Currently expanding into Cloud/DevOps (AWS SAA, Terraform, Kubernetes).",
+    "hero.desc": "I help companies and consultancies get real value from AI: <strong>I train their teams</strong> and build <strong>automations and custom software</strong>. I'm a software developer and spent six years leading teams before that, so I speak the language of business, not just code.",
     "hero.whatsapp": "Message me on WhatsApp",
     "about.title": "About me<span class=\"dot\">.</span>",
     "cv.subtitle": "Miguel Garcia Hermida · Software Developer",
     "cv.desc": "Career, technical profile and downloadable CV in Spanish, English and French.",
     "cv.profile.title": "Technical profile<span class=\"dot\">.</span>",
-    "about.p1": "I'm a backend developer focused on <strong>Python (FastAPI/Django)</strong>. During my internship at <strong>Coinscrap Finance</strong> (fintech) I integrated <strong>LLMs in production</strong> in a real product environment. Before tech, I spent six years in retail, led teams and ran my own business — that experience gives me a read on business and customers that I bring to every system I build.",
+    "about.p1": "I'm a software developer and, before tech, I spent six years in retail, led teams and ran my own business. That mix (knowing how to actually build things and how a business works from the inside) is why what I deliver gets used and produces results instead of gathering dust. I've taken <strong>AI to production</strong> in the financial sector, so I'm comfortable with sensitive data and processes that can't afford mistakes.",
     "about.p2": "My technical core is <strong>Python (FastAPI/Django)</strong>, with <strong>Node.js</strong> and <strong>TypeScript</strong> on the JavaScript side. REST APIs, <strong>PostgreSQL / SQLAlchemy</strong>, and <strong>Docker</strong>. I integrate <strong>LLMs into production flows</strong> — not demos — with authentication, automated testing (pytest) and solid engineering practices. I'm currently expanding this profile toward Cloud/DevOps with the <strong>AWS SAA</strong> certification, <strong>Terraform</strong> and <strong>Kubernetes</strong>.",
-    "about.p3": "<strong>Communication:</strong> with a background in Modern Languages Philology, I have a professional command of <strong>English</strong> and <strong>French</strong>. I translate technical concepts — backend, AI, DevOps — into business language, which is key when the person across the table isn't technical.",
+    "about.p3": "<strong>Communication:</strong> I come from Modern Languages Philology and years of leading teams. I know how to explain technical things in business language, which is why my training sessions are understood and put into practice. I deliver training in <strong>English or Spanish</strong>.",
     "about.stack.languages": "Languages",
     "about.stack.core": "Backend & Data",
     "about.stack.ai": "AI in Production & CI/CD",
@@ -98,101 +102,121 @@ const translations = {
     "experience.e3.role": "Team & Operations Management (Retail)",
     "experience.e3.date": "6 years · until 2024",
     "experience.e3.desc": "Six years in retail leading teams and end-to-end operations. Direct client contact, high-stakes negotiation and, above all, getting people to actually adopt new tools and processes — the part that decides whether technology delivers or gathers dust.",
-    "contact.title": "Let's build something solid<span class=\"dot\">.</span>",
-    "contact.desc": "I'm open to backend roles and to freelance AI-integration projects. Tell me what you're working on and we'll see if I can help.",
+    "contact.title": "Shall we talk?<span class=\"dot\">.</span>",
+    "contact.desc": "Tell me which process is costing you time, what you'd like to automate or what training your team needs. If you're a consultancy looking for someone to train your clients or build AI solutions, let's talk too. A short call and we'll see if it makes sense, no strings attached.",
     "contact.whatsapp": "Message me on WhatsApp",
     "contact.btn": "Email me",
-    "footer.copy": "&copy; <span id=\"year\">2026</span> Miguel García Hermida"
-  },
-  fr: {
-    "nav.about": "À Propos",
-    "nav.work": "Projets",
-    "nav.cv": "CV",
-    "nav.contact": "Contact",
-    "hero.role": "Développeur logiciel",
-    "hero.cv": "Voir le CV",
-    "hero.chip1": "Python / FastAPI",
-    "hero.chip2": "IA appliquée",
-    "hero.chip3": "Sens du business",
-    "hero.subtitle": "Développeur Backend — Python · LLM en production · Cloud.",
-    "hero.desc": "Je conçois et développe des backends en Python (FastAPI/Django) et je mets des LLM en production : API robustes et déploiements Docker. Je viens de six ans dans le retail, où j'ai dirigé des équipes et géré mon propre business, donc je construis en pensant au business — et à qui va l'utiliser. J'élargis actuellement mon profil vers le Cloud/DevOps (AWS SAA, Terraform, Kubernetes).",
-    "hero.whatsapp": "Écrivez-moi sur WhatsApp",
-    "about.title": "À propos<span class=\"dot\">.</span>",
-    "cv.subtitle": "Miguel Garcia Hermida · Développeur logiciel",
-    "cv.desc": "Parcours, profil technique et CV à télécharger en espagnol, anglais et français.",
-    "cv.profile.title": "Profil technique<span class=\"dot\">.</span>",
-    "about.p1": "Je suis développeur backend spécialisé en <strong>Python (FastAPI/Django)</strong>. Lors de mon stage chez <strong>Coinscrap Finance</strong> (fintech), j'ai intégré des <strong>LLM en production</strong> dans un environnement produit réel. Avant la tech, j'ai travaillé six ans dans le retail, dirigé des équipes et géré mon propre business — une expérience qui me donne une lecture du business et du client que j'applique à chaque système que je construis.",
-    "about.p2": "Mon cœur technique, c'est <strong>Python (FastAPI/Django)</strong>, avec <strong>Node.js</strong> et <strong>TypeScript</strong> côté JavaScript. Les API REST, <strong>PostgreSQL / SQLAlchemy</strong>, et <strong>Docker</strong>. J'intègre des <strong>LLM dans des flux de production</strong> — pas des démos — avec authentification, tests automatisés (pytest) et de bonnes pratiques d'ingénierie. J'élargis actuellement ce profil vers le Cloud/DevOps avec la certification <strong>AWS SAA</strong>, <strong>Terraform</strong> et <strong>Kubernetes</strong>.",
-    "about.p3": "<strong>Communication :</strong> fort de mes études en Philologie des Langues Modernes, j'ai une maîtrise professionnelle de l'<strong>anglais</strong> et du <strong>français</strong>. Je traduis les concepts techniques — backend, IA, DevOps — en langage métier, ce qui est clé quand l'interlocuteur n'est pas technique.",
-    "about.stack.languages": "Langages",
-    "about.stack.core": "Backend & Données",
-    "about.stack.ai": "IA en production & CI/CD",
-    "about.stack.learning": "En cours d'apprentissage",
-    "nav.training": "Formation",
-    "training.title": "Formation IA pour les entreprises<span class=\"dot\">.</span>",
-    "training.lead": "Une formation pratique pour les équipes non techniques (administration, secrétariat, personnel de cabinet médical, techniciens de laboratoire...) afin qu'elles utilisent l'IA dans leur travail quotidien, de manière sûre et efficace, avec des outils comme ChatGPT, Claude ou Microsoft 365 Copilot.",
-    "training.langs": "Formation dispensée en anglais ou en espagnol.",
-    "training.who.title": "Pour qui&nbsp;?",
-    "training.who.text": "Pour les entreprises et organisations qui utilisent déjà des outils d'IA, ou qui s'apprêtent à les déployer, et qui veulent que leurs collaborateurs en tirent vraiment parti.",
-    "training.format.title": "Format",
-    "training.format.f1": "Sessions en direct par visioconférence (Teams, Google Meet ou l'outil que vous utilisez), par blocs de 2 heures.",
-    "training.format.f2": "Programme de référence&nbsp;: 10 heures réparties sur 5 sessions.",
-    "training.format.f3": "Un exercice pratique à chaque session, corrigé au début de la suivante.",
-    "training.format.f4": "Chaque participant reçoit un guide récapitulatif en PDF à la fin.",
-    "training.adapt.title": "Adaptée à votre équipe",
-    "training.adapt.text": "Le contenu s'adapte au niveau et au secteur de l'équipe, et peut monter en niveau au fil des sessions.",
-    "training.syllabus.title": "Programme type",
-    "training.m1": "Fondamentaux et usage sûr de l'IA en entreprise",
-    "training.m2": "L'IA pour gagner du temps au quotidien&nbsp;: rédiger, résumer et gérer ses e-mails",
-    "training.m3": "L'IA pour analyser des données et préparer des rapports",
-    "training.m4": "L'IA pour les réunions, les présentations et le travail en équipe",
-    "training.m5": "Vos cas concrets, combinaison de documents et d'outils, introduction aux agents IA et gouvernance",
-    "training.proof": "Formation déjà dispensée à un laboratoire d'analyses, à des cliniques médicales et vétérinaires, à une étude d'avocats, à un crématorium pour animaux et à d'autres entreprises. Des sociétés de conseil IT me confient la formation de leurs clients.",
-    "training.fact.btn": "Combien de temps l'IA fait-elle gagner&nbsp;?",
-    "training.fact.title": "Combien de temps l'IA fait-elle gagner&nbsp;?",
-    "training.fact.text": "Les professionnels qui savent utiliser l'IA dans leur travail passent jusqu'à <strong>40&nbsp;% de temps en moins</strong> à rédiger des textes, des rapports et des e-mails, et gagnent en moyenne <strong>entre 40 minutes et 1 heure par jour</strong>.",
-    "training.fact.close": "Cette formation apprend à votre équipe à obtenir ce gain dans son travail réel.",
-    "training.cta": "Demandez un programme pour votre équipe",
-    "projects.title": "Projets<span class=\"dot\">.</span>",
-    "projects.eco.title": "Écosystème propre",
-    "projects.eco.intro": "Des projets personnels, construits de bout en bout.",
-    "projects.other.title": "Autres projets",
-    "projects.p4.overline": "PWA Cloud-Native",
-    "projects.p4.line": "Appli de routines de gym et d’habitudes, en ligne dans le cloud.",
-    "projects.p4.desc": "Une PWA full-stack de fitness & habitudes : routines de gym périodisées, séries quotidiennes, suivi des mesures corporelles et notifications anti-sédentarité programmées. Multi-utilisateur avec authentification JWT, déployée sur GCP Cloud Run via Terraform et des pipelines CI/CD GitHub Actions.",
-    "projects.p1.overline": "Outils d'Entreprise",
-    "projects.p1.line": "Gestion du personnel avec calcul automatique des salaires.",
-    "projects.p1.desc": "Une application de gestion de la main-d'œuvre axée sur la Clean Architecture. Calculs dynamiques de salaires basés sur les variables de contrat.",
-    "projects.invoice.overline": "Agent IA · Automatisation documentaire",
-    "projects.invoice.line": "Lit les PDF de factures et signale ce qui ne cadre pas.",
-    "projects.invoice.desc": "Un agent IA qui transforme les PDF de factures et bons de livraison (texte ou scannés) en données structurées et validées, prêtes pour Google Sheets. Il ne fait pas aveuglément confiance au LLM : il recoupe les montants (lignes vs. base imposable vs. total) et signale tout ce qui ne colle pas comme needs_review au lieu de laisser passer une donnée erronée.",
-    "projects.rehab.overline": "Full-Stack · Healthtech",
-    "projects.rehab.line": "Appli de rééducation pour personnes ayant subi une lésion cérébrale.",
-    "projects.rehab.desc": "Une PWA thérapeutique pour les patients atteints de lésions cérébrales acquises (AVC, TCC). Conçue selon des principes stricts d'accessibilité clinique : charge cognitive quasi nulle, zones de clic surdimensionnées, glisser-déposer « magnétique » tolérant à l'erreur motrice et feedback positif. Déploiement de production avec sécurité renforcée (nginx, CSP).",
-    "projects.gitedu.overline": "Outil Développeur · Desktop",
-    "projects.gitedu.line": "Montre l’effet de chaque commande Git avant de l’exécuter.",
-    "projects.gitedu.desc": "Une application de bureau qui visualise vos dépôts locaux sous forme de graphe de commits interactif et — contrairement à la plupart des GUI Git — montre la commande exacte qu'elle va exécuter et son effet sur l'arbre des branches avant de la lancer. Elle scripte même le rebase interactif sans terminal.",
-    "experience.title": "Trajectoire professionnelle<span class=\"dot\">.</span>",
-    "experience.e0.badge": "La Suite",
-    "experience.e0.role": "Ingénieur Cloud & DevOps",
-    "experience.e0.date": "Ma prochaine étape",
-    "experience.e0.desc": "En m'appuyant sur des bases backend solides, mon objectif est d'évoluer vers l'ingénierie Cloud & DevOps : approfondir l'Infrastructure as Code (Terraform), l'orchestration de conteneurs avec Kubernetes et les pipelines CI/CD sur AWS et GCP. Je souhaite maîtriser tout le parcours, du code à une infrastructure de production résiliente et automatisée.",
-    "experience.free.role": "Développeur Freelance — Automatisation IA",
-    "experience.free.date": "2026 — Présent",
-    "experience.free.desc": "J'aide les cliniques, agences immobilières et indépendants à automatiser la relation client et la captation de leads : agents d'IA sur WhatsApp, prise de rendez-vous, automatisations et développement sur mesure — mis en production, pas laissés en démo.",
-    "experience.e1.role": "Développeur Backend — Coinscrap Finance (fintech)",
-    "experience.e1.date": "Avr. 2026 — Juil. 2026 · Stage",
-    "experience.e1.desc": "Intégration de LLM en production avec Python, au sein d'un produit fintech réel. API REST, PostgreSQL/SQLAlchemy, tests automatisés (pytest) et environnements conteneurisés avec Docker.",
-    "experience.e2.role": "Brevet de Technicien Supérieur (BTS) en Développement d'Applications Web",
-    "experience.e2.date": "2024 — 2026",
-    "experience.e2.desc": "Acquisition de compétences techniques approfondies couvrant l'ensemble de la stack logicielle. Ingénierie de solutions backend complexes, d'API REST et pratique intensive de l'administration de bases de données, des déploiements de serveurs et des modèles d'architecture modernes.",
-    "experience.e3.role": "Gestion d'équipes & d'opérations (Retail)",
-    "experience.e3.date": "6 ans · jusqu'en 2024",
-    "experience.e3.desc": "Six ans dans le retail à diriger des équipes et des opérations de bout en bout. Contact client direct, négociation à forts enjeux et, surtout, faire adopter réellement de nouveaux outils et processus — ce qui décide si la technologie apporte de la valeur ou prend la poussière.",
-    "contact.title": "Construisons quelque chose de solide<span class=\"dot\">.</span>",
-    "contact.desc": "Je suis ouvert aux postes backend et aux projets freelance d'intégration d'IA. Dites-moi sur quoi vous travaillez et nous verrons si je peux aider.",
-    "contact.whatsapp": "Écrivez-moi sur WhatsApp",
-    "contact.btn": "M'écrire un email",
+    "meta.title": "Miguel García Hermida · AI training and automation",
+    "meta.desc": "AI training for teams, automations and custom software for companies and consultancies. AI where it adds value: you pay for the result, not the hype.",
+    "nav.auto": "Automation",
+    "nav.services": "Services",
+    "hero.wa.href": "https://wa.me/34626356949?text=Hi%20Miguel%2C%20I%27ve%20seen%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project%20or%20AI%20training%20for%20my%20team.",
+    "hero.more": "Training and services",
+    "hero.photo.alt": "Portrait of Miguel García Hermida",
+    "trust.title": "Who I've worked with<span class=\"dot\">.</span>",
+    "trust.t1": "IT consultancies trust me to deliver AI training to their clients.",
+    "trust.t2": "AI training for an analytical laboratory, healthcare and veterinary clinics, a law firm and a pet crematorium, among other businesses.",
+    "trust.t3": "Customer service automation over WhatsApp for clinics, so no patient goes unanswered, even out of hours.",
+    "trust.t4": "Website design and development for businesses, such as <a href=\"https://clinicacarmelo.es\" target=\"_blank\" rel=\"noopener noreferrer\">Clínica Carmelo</a>.",
+    "training.wa.href": "https://wa.me/34626356949?text=Hi%20Miguel%2C%20I%27m%20interested%20in%20AI%20training%20for%20my%20team.%20Could%20you%20put%20together%20a%20programme%20for%20us%3F",
+    "common.close": "Close",
+    "auto.eyebrow": "Solutions for your business",
+    "auto.title": "Not everything needs AI<span class=\"dot\">.</span>",
+    "auto.text": "Many repetitive tasks can be solved with a simple script or an automated workflow: cheaper, faster and with no surprises. I use AI where it really adds value, like reading documents, sorting emails or replying with context.",
+    "auto.punch": "You pay for the result, not for the latest tech trend.",
+    "auto.p1": "Before building anything, I tell you what makes sense and what doesn't",
+    "auto.p2": "I connect the tools you already use: email, spreadsheets, CRM or calendar",
+    "auto.p3": "If nothing needs to be built, I'll tell you that too",
+    "auto.wa.href": "https://wa.me/34626356949?text=Hi%20Miguel%2C%20we%20have%20a%20process%20that%20eats%20up%20our%20time%20and%20I%27d%20like%20to%20see%20if%20it%20can%20be%20automated.",
+    "auto.cta": "Tell me about your process",
+    "auto.flow.title": "Example: invoices arriving by email",
+    "auto.flow.sub": "Six steps, only one uses AI",
+    "auto.mail.s1": "December invoice F-2026-118",
+    "auto.mail.s2": "Quarterly summary",
+    "auto.mail.s3": "Thursday's meeting",
+    "auto.folder": "Invoices",
+    "auto.saved": "Saved",
+    "auto.f.supplier": "Supplier",
+    "auto.f.date": "Date",
+    "auto.f.net": "Net",
+    "auto.f.vat": "VAT 21%",
+    "auto.check": "412,00 + 86,52 = 498,52. It adds up.",
+    "auto.toast": "If an invoice doesn't add up, I'll flag it for you to check.",
+    "auto.s1": "An email arrives with a PDF invoice",
+    "auto.s2": "The PDF is saved in the supplier's folder",
+    "auto.s3": "Supplier, date and amounts are read from the PDF",
+    "auto.s4": "The amounts are checked to make sure they add up",
+    "auto.s5": "A row is added to your spreadsheet",
+    "auto.s6": "If something doesn't add up, you get an alert to review it",
+    "auto.tag.auto": "Automated",
+    "auto.tag.ai": "AI",
+    "auto.result": "Invoices in your spreadsheet without typing a thing",
+    "auto.replay": "Watch again",
+    "auto.note": "Example with fictitious data, based on an invoice-reading agent I've built.",
+    "svc.eyebrow": "Services",
+    "svc.title": "What I can do for your business.",
+    "svc.cred": "I work directly with companies and also as support for <strong>consultancies</strong>: AI training for their clients, automations and custom development. I'm a software developer and led teams before that, so I understand business, not just code.",
+    "svc.s1.title": "AI training for teams",
+    "svc.s1.line": "Your team using AI in their daily work.",
+    "svc.s1.body": "Hands-on live sessions for non-technical teams, with tools like ChatGPT, Claude or Copilot, real cases from your company and no jargon. <a href=\"#formacion\">See format and syllabus</a>.",
+    "svc.s2.title": "Custom automations",
+    "svc.s2.line": "I connect your tools and remove manual work.",
+    "svc.s2.body": "I connect your email, calendar, CRM, spreadsheet or WhatsApp and remove the repetitive work that eats up hours every week. With a script or an automated workflow when that is enough, and AI only where it adds value. <a href=\"#automatizacion\">See an example</a>.",
+    "svc.s3.title": "AI assessment and solution",
+    "svc.s3.line": "Tell me what's not working and I'll tell you how to fix it.",
+    "svc.s3.body": "Tell me which task takes up your time or which process isn't working. I analyse it and propose a concrete solution: an automation, an AI integration or an existing tool, if that's the better option. If nothing needs to be built, I'll tell you.",
+    "svc.s4.title": "AI document reading",
+    "svc.s4.line": "Invoices and delivery notes in PDF, turned into data.",
+    "svc.s4.body": "Structured, validated data, ready for your spreadsheet. No more typing by hand.",
+    "svc.s5.title": "Custom software",
+    "svc.s5.line": "Backend, API or a full application, built for you.",
+    "svc.s5.body": "Need something no off-the-shelf tool gives you? I'm a software developer: I build it from scratch and hand it over up and running.",
+    "svc.s6.title": "Websites and apps for businesses",
+    "svc.s6.line": "Websites that bring in leads, and internal tools.",
+    "svc.s6.body": "Corporate websites, landing pages designed to generate leads and custom internal tools for your team. Real case: <a href=\"https://clinicacarmelo.es\" target=\"_blank\" rel=\"noopener noreferrer\">Clínica Carmelo</a>, the website of a veterinary clinic in Ribadumia (Pontevedra, Spain), built with WordPress and Elementor.",
+    "svc.inc.title": "What working with me includes",
+    "svc.inc1": "<strong>Actually working:</strong> up and running with your data, not a proof of concept.",
+    "svc.inc2": "<strong>Monitored:</strong> if something breaks, I find out and fix it.",
+    "svc.inc3": "<strong>Sensitive data handled with care:</strong> no private information exposed, and GDPR-compliant.",
+    "svc.inc4": "<strong>Everything explained:</strong> I leave documentation and training so your team can use and maintain it.",
+    "svc.inc5": "<strong>Optional monthly maintenance:</strong> reviews, tweaks and ongoing support.",
+    "svc.inc6": "<strong>The right tool:</strong> AI where it adds value, simple automation where that is enough.",
+    "svc.wa.href": "https://wa.me/34626356949?text=Hi%20Miguel%2C%20I%27ve%20seen%20your%20services%20and%20I%27d%20like%20to%20talk%20about%20a%20project%20or%20AI%20training.",
+    "svc.note": "Tell me which process is costing you time or what training your team needs. We'll have a short call and see if it makes sense, no strings attached.",
+    "proj.clients.title": "Client projects",
+    "proj.clients.intro": "Work done for real companies: training delivered and projects in use.",
+    "proj.c1.overline": "AI training · Analytical laboratory",
+    "proj.c1.title": "Microsoft 365 Copilot course",
+    "proj.c1.line": "Course for a laboratory team, through an IT consultancy.",
+    "proj.c1.live": "Live training",
+    "proj.c1.desc": "Five live sessions over Teams so a laboratory team could use Microsoft 365 Copilot in their daily work: safe use, email and documents, data and reports, meetings and real cases from the lab itself. Each session included a hands-on exercise, and at the end every participant received a PDF summary guide.",
+    "proj.c1.stack": "Microsoft 365 Copilot · Teams · Commissioned by an IT consultancy",
+    "proj.c2.overline": "Corporate website · Veterinary clinic",
+    "proj.c2.line": "Website for a veterinary clinic in Ribadumia (Pontevedra, Spain).",
+    "proj.c2.desc": "Corporate website for a veterinary clinic in Ribadumia (Pontevedra, Spain). Developed locally with Docker and published on the clinic's own hosting and domain.",
+    "proj.c2.stack": "WordPress · Elementor · Docker (local environment)",
+    "proj.c2.link": "Visit the Clínica Carmelo website",
+    "proj.c2.linkshort": "Visit website",
+    "faq.title": "Frequently asked questions<span class=\"dot\">.</span>",
+    "faq.q1": "How much does it cost?",
+    "faq.a1": "It depends on the scope. It's usually a one-off payment for the project and, if you like, a monthly maintenance fee. We'll talk it through in a short call and I'll give you a clear figure, with no surprises.",
+    "faq.q2": "How long does it take?",
+    "faq.a2": "A simple automation can be up and running in 1-2 weeks, and training is organised as soon as we agree on dates and syllabus. Bigger projects take a little longer. I'll give you a specific timeline before we start.",
+    "faq.q3": "Is it safe for my data and my patients' or clients' data?",
+    "faq.a3": "Yes. I work in line with the GDPR, without exposing sensitive information. I've developed software at a financial-sector company, an environment where data is taken very seriously.",
+    "faq.q4": "I know nothing about technology. Is that a problem?",
+    "faq.a4": "Not at all. I take care of everything and hand it over working and documented. You just need to tell me how your business works.",
+    "faq.q5": "Does it work with the tools I already use?",
+    "faq.a5": "Yes. I integrate with what you already have: your email, calendar, CRM, spreadsheet or Microsoft 365. No need to switch systems.",
+    "faq.q6": "Do you have clients or references?",
+    "faq.a6": "Yes. IT consultancies trust me to train their clients; for example, I delivered a Microsoft 365 Copilot course for an analytical laboratory. I've also given AI training to healthcare and veterinary clinics, a law firm and a pet crematorium, among other businesses, built the Clínica Carmelo website and automated customer service for a clinic. You can also see my own projects above.",
+    "faq.q7": "What happens after delivery?",
+    "faq.a7": "It's left working and documented, and your team can maintain it. If you prefer, I can stay on for a monthly fee covering improvements and support.",
+    "faq.q8": "Do you work with consultancies?",
+    "faq.a8": "Yes. I can deliver AI training to your clients, build automations or custom software for a specific project, or be your technical backup when a client asks for something involving AI. We'll talk about how to fit it into the way you work.",
+    "faq.q9": "Do you solve everything with AI?",
+    "faq.a9": "No. If a task can be solved with a script or an automated workflow, that's cheaper and more reliable, and that's what I'll suggest. I use AI where it really adds value. And as a software developer, I can also build backends, APIs and full applications.",
+    "about.photo.alt": "Miguel García Hermida on a mountain summit with his dog",
     "footer.copy": "&copy; <span id=\"year\">2026</span> Miguel García Hermida"
   },
   es: {
@@ -350,7 +374,13 @@ class Portfolio {
    */
   setupLanguageManager() {
     const savedLang = localStorage.getItem('lang');
-    const currentLang = translations[savedLang] ? savedLang : 'es';
+    const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+    const detected = /^(es|gl|ca|eu)\b/i.test(browserLang) ? 'es' : 'en';
+    const currentLang = translations[savedLang] ? savedLang : detected;
+    this.i18nDefaults = new Map();   // elemento -> innerHTML original (español)
+    this.i18nAttrDefaults = new Map(); // elemento -> { atributo: valor original }
+    const metaDesc = document.querySelector('meta[name="description"]');
+    this.metaDefaults = { title: document.title, desc: metaDesc ? metaDesc.content : '' };
     this.applyLanguage(currentLang);
 
     this.langButtons.forEach(btn => {
@@ -371,14 +401,37 @@ class Portfolio {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
 
-    // Apply translations
-    const elements = document.querySelectorAll('[data-i18n]');
-    elements.forEach(el => {
+    // Textos. Si falta la clave en español, vuelve el texto original del HTML.
+    const dict = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      if (!this.i18nDefaults.has(el)) this.i18nDefaults.set(el, el.innerHTML);
       const key = el.getAttribute('data-i18n');
-      if (translations[lang] && translations[lang][key]) {
-        el.innerHTML = translations[lang][key];
-      }
+      const val = dict[key] !== undefined ? dict[key] : (lang === 'es' ? this.i18nDefaults.get(el) : undefined);
+      if (val !== undefined && el.innerHTML !== val) el.innerHTML = val;
     });
+
+    // Atributos (href de WhatsApp con el mensaje en cada idioma, alt, aria-label...).
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      if (!this.i18nAttrDefaults.has(el)) this.i18nAttrDefaults.set(el, {});
+      const orig = this.i18nAttrDefaults.get(el);
+      el.getAttribute('data-i18n-attr').split(';').forEach(pair => {
+        const cut = pair.indexOf(':');
+        if (cut < 0) return;
+        const attr = pair.slice(0, cut).trim();
+        const key = pair.slice(cut + 1).trim();
+        if (!(attr in orig)) orig[attr] = el.getAttribute(attr);
+        const val = dict[key] !== undefined ? dict[key] : (lang === 'es' ? orig[attr] : undefined);
+        if (val !== undefined && val !== null) el.setAttribute(attr, val);
+      });
+    });
+
+    // Título y descripción de la página (solo donde el <html> lo pide).
+    const root = document.documentElement;
+    const titleKey = root.getAttribute('data-i18n-title');
+    if (titleKey) document.title = dict[titleKey] || this.metaDefaults.title;
+    const descKey = root.getAttribute('data-i18n-desc');
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (descKey && metaDesc) metaDesc.content = dict[descKey] || this.metaDefaults.desc;
 
     // Show sales-only content (Servicios, FAQ, sales hero bits) only in Spanish.
     // Inline display:none beats class rules like .btn { display:inline-flex }.
@@ -389,6 +442,8 @@ class Portfolio {
     this.langNotEls.forEach(el => {
       el.style.display = (el.getAttribute('data-lang-not') === lang) ? 'none' : '';
     });
+
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
   }
 
 
@@ -493,12 +548,17 @@ function initAutoFlow() {
     return;
   }
 
+  // Se leen en cada paso: así siguen el idioma activo si se cambia a mitad.
   const steps = Array.from(list.querySelectorAll('.auto-step')).map((li) => ({
-    text: li.querySelector('.auto-step-text').textContent,
-    tag: li.querySelector('.auto-tag').textContent,
+    get text() { return li.querySelector('.auto-step-text').textContent; },
+    get tag() { return li.querySelector('.auto-tag').textContent; },
     ai: li.classList.contains('is-ai')
   }));
-  const titles = ['Correo', 'Drive', 'Lectura con IA', 'Lectura con IA', 'Hoja de cálculo', 'Hoja de cálculo'];
+  const titlesByLang = {
+    es: ['Correo', 'Drive', 'Lectura con IA', 'Lectura con IA', 'Hoja de cálculo', 'Hoja de cálculo'],
+    en: ['Email', 'Drive', 'AI reading', 'AI reading', 'Spreadsheet', 'Spreadsheet']
+  };
+  const titleFor = (n) => (titlesByLang[document.documentElement.lang] || titlesByLang.es)[n - 1];
   const durations = [2300, 2100, 3300, 2300, 2300, 3200];
   const scenes = Array.from(flow.querySelectorAll('.af-scene'));
   const segs = Array.from(flow.querySelectorAll('#afProgress i'));
@@ -512,7 +572,9 @@ function initAutoFlow() {
 
   flow.classList.add('is-live');
 
+  let current = 1;
   function setStep(n, restart) {
+    current = n;
     const step = steps[n - 1];
     flow.dataset.step = String(n);
     scenes.forEach((sc) => {
@@ -528,7 +590,7 @@ function initAutoFlow() {
       seg.classList.toggle('is-done', i < n - 1);
       seg.classList.toggle('is-current', i === n - 1);
     });
-    els.title.textContent = titles[n - 1];
+    els.title.textContent = titleFor(n);
     els.num.textContent = String(n);
     els.text.textContent = step.text;
     els.tag.textContent = step.tag;
@@ -552,6 +614,13 @@ function initAutoFlow() {
 
   setStep(1, false);
   if (replayBtn) replayBtn.addEventListener('click', play);
+  // Al cambiar de idioma, el paso visible se reescribe sin reiniciar la animación.
+  document.addEventListener('langchange', () => {
+    const step = steps[current - 1];
+    els.title.textContent = titleFor(current);
+    els.text.textContent = step.text;
+    els.tag.textContent = step.tag;
+  });
 
   const observer = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting) {
