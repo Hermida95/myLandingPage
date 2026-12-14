@@ -45,6 +45,14 @@
     <script>
         (function () {
             var d = document.documentElement;
+            // Al recargar con un #ancla en la URL (p. ej. tras pulsar "Proyectos"),
+            // se quita el ancla para que la recarga no salte a esa sección.
+            try {
+                var nav = performance.getEntriesByType('navigation')[0];
+                if (nav && nav.type === 'reload' && location.hash) {
+                    history.replaceState(null, '', location.pathname + location.search);
+                }
+            } catch (e) {}
             try {
                 var t = localStorage.getItem('theme');
                 var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -80,9 +88,9 @@
             </nav>
             <div class="nav-actions">
                 <div class="lang-toggle-wrapper" role="group" aria-label="Select language">
-                    <button class="lang-option" data-lang="en">EN</button>
-                    <span class="lang-sep" aria-hidden="true">/</span>
                     <button class="lang-option" data-lang="es">ES</button>
+                    <span class="lang-sep" aria-hidden="true">/</span>
+                    <button class="lang-option" data-lang="en">EN</button>
                 </div>
                 <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
                     <i class="fas fa-moon"></i>

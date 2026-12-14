@@ -622,12 +622,17 @@ function initAutoFlow() {
     els.tag.textContent = step.tag;
   });
 
+  // Se reproduce cada vez que la demo entra en pantalla (tras haber salido),
+  // así siempre empieza cuando el visitante llega a ella.
+  let visible = false;
   const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      observer.disconnect();
-      play();
+    const e = entries[0];
+    if (e.isIntersecting && e.intersectionRatio >= 0.4) {
+      if (!visible) { visible = true; play(); }
+    } else if (!e.isIntersecting) {
+      visible = false;
     }
-  }, { threshold: 0.4 });
+  }, { threshold: [0, 0.4] });
   observer.observe(flow);
 }
 
