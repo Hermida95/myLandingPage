@@ -49,6 +49,8 @@ const translations = {
     "training.title": "AI training for your team<span class=\"dot\">.</span>",
     "training.lead": "Hands-on training for non-technical teams (admin and office staff, clinic staff, lab technicians...) so they use AI in their real work, safely and productively, with tools such as ChatGPT, Claude or Microsoft 365 Copilot.",
     "training.langs": "Delivered in English or Spanish.",
+    "training.law.title": "Helps you comply with the EU AI Act",
+    "training.law.text": "Since February 2025, the EU AI Act requires companies that use AI tools to make sure their team knows how to use them responsibly. Alongside the course, you get an <strong>AI use policy</strong> for your company and an <strong>attendance record</strong>, so you can show you've done it.",
     "training.who.title": "Who it's for",
     "training.who.text": "Companies and organisations that already use AI tools, or are about to roll them out, and want their team to get real value from them.",
     "training.format.title": "Format",

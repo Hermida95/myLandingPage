@@ -2428,6 +2428,41 @@ details.project-row .project-tech i[class*="fa-"] {
   margin-bottom: 1.25rem;
 }
 
+.training-law {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  max-width: 62ch;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background: var(--bg-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.training-law > i {
+  color: var(--accent);
+  font-size: 1.15rem;
+  margin-top: 0.2rem;
+}
+
+.training-law-title {
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+}
+
+.training-law-text {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.training-law-text strong {
+  color: var(--text-main);
+}
+
 .training-langs {
   display: inline-flex;
   align-items: center;
