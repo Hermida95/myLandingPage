@@ -207,11 +207,11 @@
 
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+    <!-- Fuentes e iconos servidos desde este dominio (sin Google Fonts ni CDNs de terceros) -->
+    <link rel="preload" href="/vendor/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/vendor/inter/inter.css">
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/vendor/devicon/devicon.min.css">
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -875,6 +875,7 @@
             <div class="brand">MGH<span class="dot">.</span></div>
             <div class="copy" data-i18n="footer.copy">&copy; <span id="year">2026</span> Miguel García Hermida</div>
             <div class="footer-links">
+                <a href="/legal" class="footer-legal" data-i18n="footer.legal" data-i18n-attr="href:footer.legal.href">Aviso legal y privacidad</a>
                 <a href="/cv" class="footer-cv">CV</a>
                 <a href="https://github.com/Hermida95" target="_blank" aria-label="GitHub"><i
                         class="fab fa-github"></i></a>

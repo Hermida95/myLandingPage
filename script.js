@@ -229,6 +229,8 @@ const translations = {
     "meta.og.title": "AI training and automation for small businesses · Miguel García Hermida",
     "meta.og.desc": "AI training for your team, automations and custom software for small businesses and consultancies. AI only where it really adds value.",
     "meta.og.alt": "Miguel García Hermida: AI training for your team, automations and custom software for small businesses and consultancies",
+    "footer.legal": "Legal notice and privacy",
+    "footer.legal.href": "/legal-en",
     "footer.copy": "&copy; <span id=\"year\">2026</span> Miguel García Hermida"
   },
   es: {

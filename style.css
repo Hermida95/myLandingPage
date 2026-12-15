@@ -750,6 +750,10 @@ section:last-of-type {
   margin-left: 1rem;
 }
 
+.footer-links a.footer-legal {
+  font-size: 0.9rem;
+}
+
 .footer-links a:hover {
   color: var(--text-main);
 }
@@ -3560,4 +3564,113 @@ section[id] {
   .proc-static-track.is-split .proc-piece:nth-child(even) { transform: translateX(8px) rotate(1deg); }
   .proc-static-track.is-compact .proc-piece:not([data-type="persona"]) { margin: 0 12%; }
   .proc--static .proc-legend { grid-template-columns: 1fr; }
+}
+
+/* =========================================
+   PÁGINAS LEGALES (/legal y /legal-en)
+   ========================================= */
+.legal-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.legal-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.legal-header .brand {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.legal-lang {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.legal-lang a {
+  color: var(--text-muted);
+}
+
+.legal-page {
+  max-width: 760px;
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+.legal-back {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.legal-page h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.legal-updated {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.legal-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 0;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.legal-toc a,
+.legal-page section a {
+  color: var(--accent);
+}
+
+.legal-page section {
+  padding: 0;
+  border-bottom: 0;
+  scroll-margin-top: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.legal-page h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.legal-page h3 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.legal-page p,
+.legal-page li {
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.legal-page p {
+  margin-bottom: 0.9rem;
+}
+
+.legal-page ul {
+  padding-left: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.legal-page li {
+  margin-bottom: 0.35rem;
+}
+
+.legal-page strong {
+  color: var(--text-main);
 }
