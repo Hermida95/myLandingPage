@@ -26,7 +26,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-SITE = 'https://mhermida.vercel.app'   # cámbialo aquí si pasas a dominio propio
+SITE = 'https://hermidadev.com'   # cámbialo aquí si pasas a dominio propio
 ROOT = Path(__file__).resolve().parent.parent
 URLS = {'es': f'{SITE}/', 'en': f'{SITE}/en'}
 CV_URL = f'{SITE}/cv'

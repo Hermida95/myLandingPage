@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mhermida.vercel.app/sitemap.xml
+Sitemap: https://hermidadev.com/sitemap.xml

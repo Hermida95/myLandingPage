@@ -223,7 +223,7 @@ const translations = {
     "faq.q9": "Do you solve everything with AI?",
     "faq.a9": "No. If a task can be solved with a script or an automated workflow, that's cheaper and more reliable, and that's what I'll suggest. I use AI where it really adds value. And as a software developer, I can also build backends, APIs and full applications.",
     "about.photo.alt": "Miguel García Hermida on a mountain summit with his dog",
-    "meta.url": "https://mhermida.vercel.app/en",
+    "meta.url": "https://hermidadev.com/en",
     "meta.locale": "en_GB",
     "meta.locale.alt": "es_ES",
     "meta.og.title": "AI training and automation for small businesses · Miguel García Hermida",
