@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "mhermida.vercel.app" }],
+      "destination": "https://hermidadev.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "mhermida.vercel.app" }],
       "destination": "https://hermidadev.com/:path*",

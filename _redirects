@@ -1,0 +1,3 @@
+# Cloudflare Pages: ficheros internos del repo que no son parte de la web.
+/tools/*      /   301
+/vercel.json  /   301

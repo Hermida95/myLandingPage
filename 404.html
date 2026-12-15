@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada · Miguel García Hermida</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+    <link rel="preload" href="/vendor/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/vendor/inter/inter.css">
+    <link rel="stylesheet" href="/style.css">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', (t === 'dark' || (!t && dark)) ? 'dark' : 'light');
+        } catch (e) {}
+    </script>
+</head>
+
+<body class="legal-body">
+    <header class="legal-header">
+        <div class="container legal-header-inner">
+            <a href="/" class="brand">MGH<span class="dot">.</span></a>
+        </div>
+    </header>
+
+    <main class="container notfound">
+        <p class="notfound-code" aria-hidden="true">404</p>
+        <h1>Esta página no existe<span class="dot">.</span></h1>
+        <p>Puede que el enlace esté mal escrito o que la página ya no esté.</p>
+        <p class="notfound-en" lang="en">This page doesn't exist. The link may be mistyped or the page may have moved.</p>
+        <div class="notfound-actions">
+            <a href="/" class="btn btn-primary">Ir al inicio</a>
+            <a href="/en" class="btn btn-secondary" hreflang="en" lang="en">Go to the English site</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="brand">MGH<span class="dot">.</span></div>
+            <div class="copy">&copy; 2026 Miguel García Hermida</div>
+            <div class="footer-links">
+                <a href="/legal" class="footer-legal">Aviso legal</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
