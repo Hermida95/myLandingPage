@@ -1908,15 +1908,15 @@ html.intro-play .hero-id    { animation-delay: 1.75s; }
   text-align: center;
 }
 
-/* Entrada al diagnóstico de procesos (/diagnostico), bajo la demo de facturas */
+/* Entrada al diagnóstico de procesos (/diagnostico): franja centrada que
+   cierra la sección Automatización, debajo de las dos columnas. */
 .auto-lab {
-  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-  margin-top: 0.5rem;
-  padding-top: 1.25rem;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
   border-top: 1px solid var(--border-color);
   text-align: center;
 }
@@ -1924,9 +1924,16 @@ html.intro-play .hero-id    { animation-delay: 1.75s; }
 .auto-lab-text {
   margin: 0;
   max-width: 44ch;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  font-weight: 500;
   text-wrap: balance;
   color: var(--text-main);
+}
+
+@media (min-width: 860px) {
+  .auto-lab { margin-top: 4rem; padding-top: 3rem; gap: 1.5rem; }
+  .auto-lab-text { font-size: 1.35rem; max-width: 40ch; }
+  .auto-lab .btn { padding: 1.05rem 2.75rem; font-size: 1.1rem; }
 }
 
 @media (max-width: 480px) {
