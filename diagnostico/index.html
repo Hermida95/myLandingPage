@@ -1,0 +1,117 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diagnóstico de procesos · Miguel García Hermida</title>
+<meta name="description" content="Describe una tarea repetitiva de tu negocio y descubre qué parte se puede automatizar, cuántas horas recuperarías al mes y cuánto valen. Gratis, sin registro y sin enviar datos.">
+<link rel="canonical" href="https://hermidadev.com/diagnostico">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<script>
+let root=document.documentElement, preference;
+try{preference=localStorage.getItem('theme')}catch{}
+root.dataset.theme=preference==='dark'||(!preference&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+</script><link rel="stylesheet" href="/vendor/inter/inter.css"><style>/* =========================================
+   1. VARIABLES & RESET (SWISS DESIGN)
+   ========================================= */
+:root {
+  /* Colors - Light Mode (Clean & Minimalist) */
+  --bg-color: #ffffff;
+  --bg-alt: #f9f9fb;
+  --text-main: #111111;
+  --text-muted: #666666;
+  --accent: #2563eb;
+  /* Strong corporate blue */
+  --accent-hover: #1d4ed8;
+  --border-color: #e5e5e5;
+  --divider: #eaeaea;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Palette */
+[data-theme="dark"] {
+  --bg-color: #0d0d0d;
+  --bg-alt: #171717;
+  --text-main: #f3f4f6;
+  --text-muted: #a1a1aa;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --border-color: #262626;
+  --divider: #1f1f1f;
+}
+
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg-color);color:var(--text-main);font:16px/1.5 var(--font-sans);min-height:100vh;--mint:var(--accent);--line:var(--border-color)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{max-width:1160px;margin:auto;padding:24px 5%;font-size:14px}header{border-bottom:1px solid var(--line)}b.logo{font-size:22px;letter-spacing:-1px}i,em,.tag{color:var(--mint);font-style:normal}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}main{max-width:940px;padding:0 24px;margin:48px auto}h1{font-weight:800;font-size:clamp(38px,5vw,62px);letter-spacing:-.045em;line-height:1.04;margin:18px 0}h2{letter-spacing:-.035em;margin:12px 0}p,small,footer,summary{color:var(--text-muted)}p{margin:10px 0 24px}.tag{font:600 12px var(--font-sans);letter-spacing:1.6px;text-transform:uppercase}.hero{position:relative}.art{position:absolute;width:32%;right:-2%;top:18px;pointer-events:none}.box,textarea,input,select,button,.btn{background:var(--bg-color);border:1px solid var(--line);border-radius:4px;color:inherit;padding:12px;font:inherit}.box{padding:24px;border-radius:10px;margin:20px 0;background:var(--bg-alt)}textarea{width:100%;resize:vertical;min-height:110px;margin:14px 0;background:var(--bg-color);display:block;padding:16px}textarea::placeholder{color:var(--text-muted)}button,.btn,summary{cursor:pointer}button,.btn{font-size:14px;font-weight:600;padding:12px 18px}button:hover,.btn:hover{border-color:var(--mint);background:var(--bg-alt)}.primary{background:var(--mint);color:#08241c;border:0}.primary:hover{background:#a1ffdb}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.example{text-align:left;padding:17px;font-size:16px}.example small{display:block;font-weight:400;margin-top:6px}.example i{float:right}label{display:block;font-weight:600;font-size:15px}input,select{width:100%;margin-top:7px;min-width:0;background:var(--bg-color)}input[type=range]{accent-color:var(--mint)}.steps{border-left:1px dashed var(--accent);padding-left:22px;margin:24px 10px}.step{position:relative;padding:9px 0}.step:before{content:'';position:absolute;left:-28px;top:17px;width:10px;height:10px;background:var(--mint);border-radius:50%}.active{background:var(--bg-alt);border-radius:8px;padding-left:10px}.metric{font-size:26px;display:block;color:var(--mint)}footer{border-top:1px solid var(--line)}:focus-visible{outline:2px solid var(--mint)}[hidden]{display:none!important}details{margin:16px 0}#desc{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:940px){.art{display:none}}@media(max-width:740px){.art{display:none}.grid{grid-template-columns:1fr}main{margin:28px auto;padding:0 16px}.box{padding:16px}.primary{width:100%;text-align:center}header{font-size:12px}.example{padding:12px}textarea{height:145px}}
+
+header,footer{max-width:1140px;padding:17px 32px}
+b.logo{font-size:1.85rem;font-weight:800;letter-spacing:-.05em}
+button{transition:background var(--transition),color var(--transition)}
+.primary{background:var(--text-main);color:var(--bg-color);padding:12px 24px;font-size:.95rem}
+.primary:hover{background:var(--accent);color:white}
+#theme{border:0;padding:5px;background:none;color:var(--text-muted);line-height:0}
+#theme:hover,header a:hover,footer a:hover{color:var(--accent)}
+[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+@media(max-width:600px){header,footer{padding:12px 16px}.back{display:none}h1{font-size:clamp(28px,8.6vw,38px)}.hero br{display:none} .hero em:before{content:" "}}
+@media print{html[data-theme]{color-scheme:light;--text-main:#111;--bg-color:white;--text-muted:#444;--accent:#2563eb}body{background:white;color:black;font-size:11pt;--mint:#2563eb}header,footer,button,.btn,.no{display:none!important}main{margin:0;padding:0}.box,.active{background:white;padding:8px}p,small{color:#333}.grid{grid-template-columns:repeat(3,1fr)}.step{break-inside:avoid}}
+</style>
+<header><a href="/"><b class="logo">MGH<i>.</i></b>　/　Diagnóstico de procesos</a><div class="row"><a class="back" href="/">Volver a hermidadev.com →</a><button id="theme" aria-label="Cambiar tema claro u oscuro"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button></div></header>
+<main>
+<section id="first">
+<div class="hero"><svg class="art" viewBox="0 0 400 245" aria-hidden="true" id="art"></svg>
+<span class="tag">01 / 03　·　Tu proceso</span>
+<h1>¿Qué tarea te gustaría<br><em>dejar de hacer?</em></h1>
+<p>Descubre qué puedes automatizar y cuánto tiempo<br> podría recuperar tu equipo cada mes.</p></div>
+<form id="start" class="box">
+<div class="row"><label for="task">Describe una tarea repetitiva</label><small id="count">0 / 800</small></div>
+<textarea id="task" required maxlength="800" placeholder="Ej. Cada mañana reviso los correos de proveedores, descargo las facturas y copio los importes en Excel…"></textarea>
+<div class="row"><small>Evita incluir datos personales o confidenciales.</small><button class="primary">Analizar mi proceso　→</button></div></form>
+<p style="margin-bottom:12px">O empieza con un ejemplo</p><div class="grid" id="examples"></div></section>
+<form hidden id="second"><span class="tag">02 / 03　·　Datos del proceso</span><h1>¿Cuánto tiempo lleva?</h1><p>Comprueba la categoría sugerida y ajusta los valores de ejemplo.</p>
+<div class="box"><label>Proceso principal<select id="kind"></select></label><br>
+<div class="grid"><label>Veces por persona<input required id="times" type="number" min="1" max="100000" value="10"></label><label>Frecuencia<select id="period"><option value="22">Diaria (22 días/mes)</option><option value="4.333333333333333">Semanal (52 al año)</option><option value="1">Mensual</option></select></label><label>Minutos por vez<input required id="mins" type="number" min="0.1" max="1440" step=".1" value="5"></label><label>Personas<input required id="people" type="number" min="1" max="10000" value="1"></label><label>Coste por hora (€)<input required id="rate" type="number" min="0" max="10000" step=".01" value="18"></label><label>Herramienta principal<select id="tool"><option>Otra</option><option>Excel</option><option>WhatsApp</option><option>Correo</option><option>CRM</option><option>Agenda</option></select></label></div>
+<p id="warning" role="alert"></p></div><div class="row"><button type="button" onclick="show(first)">← Volver</button><button class="primary">Ver diagnóstico　→</button></div></form>
+<section hidden id="report"><span class="tag">03 / 03　·　Diagnóstico</span><h2 id="titleText"></h2><details><summary>Tu descripción</summary><p id="desc"></p></details>
+<div class="box"><div class="grid"><div>Tiempo actual / mes<b class="metric" id="current"></b></div><div>Recuperable / mes<b class="metric" id="saved"></b></div><div>Valor anual potencial<b class="metric" id="value"></b></div></div><br>
+<label>Hipótesis de reducción del tiempo · <em id="pct"></em><input class="no" type="range" min="0" max="95" step="5" value="50" id="fraction"></label><small id="math"></small><br><small>Escenario orientativo. El valor del tiempo no equivale a ahorro de caja. Faltaría descontar implantación y mantenimiento.</small></div>
+<div class="row"><h2>Flujo propuesto</h2><button id="play">▷ Simular con un ejemplo</button></div><div class="steps" id="steps"></div><p id="tip"></p><p id="pilot"></p>
+<div class="row"><button onclick="show(second)">← Editar</button><button onclick="window.print()">Imprimir / Guardar PDF</button><button class="primary" id="contact">Hablar con Miguel →</button></div>
+<div class="box" hidden id="message"><label>Revisa el resumen antes de abrir WhatsApp<textarea id="draft"></textarea></label><button id="send">Abrir WhatsApp →</button></div>
+<br><button onclick="location.reload()">Nuevo diagnóstico</button></section>
+</main><footer><span>Gratis · Sin registro · Análisis local por reglas</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};
+let paths='';
+for(let j=-10;j<=10;j++)paths+='<path d="M5 '+(120+j*9)+' C155 '+(120+j*9)+' 136 '+(120-j*2)+' 205 '+(120-j*2)+' S310 '+(120+j*7)+' 395 '+(120+j*7)+'" stroke="url(#g)" fill="none"/>';
+$('art').innerHTML='<defs><linearGradient id="g"><stop stop-color="var(--accent)" stop-opacity="0"/><stop offset=".5" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".05"/></linearGradient></defs>'+paths+'<g fill="var(--accent)"><circle cx="205" cy="120" r="31" fill="var(--bg-color)" stroke="var(--accent)"/><path d="M205 99 Q206 119 225 120 Q206 121 205 141 Q204 121 185 120 Q204 119 205 99"/><circle cx="98" cy="82" r="4"/><circle cx="324" cy="160" r="4"/></g>';
+const cases=[
+[/factur|ticket|albaran|recibo/,'Facturas y documentos','Detectar el adjunto y descartar duplicados','Extraer proveedor, fecha e importes','Comprobar el total y registrar la fila','Revisar descuadres antes de contabilizar','Factura F-18 · 121 €|Base 100 € + IVA 21 €|Total correcto · fila preparada|Revisión pendiente del responsable'],
+[/cita|reserv|agenda|turno/,'Citas y reservas','Recibir la solicitud','Identificar día y hora solicitados','Consultar la agenda y bloquear solo tras confirmar','Resolver conflictos o peticiones especiales','Solicitud de reserva|Martes a las 10 h|Hueco ocupado · no se reserva|Ofrecer otra hora'],
+[/pedido|stock|inventario|envio/,'Pedidos e inventario','Recibir el pedido','Leer referencia y cantidad','Comparar existencias y preparar la orden','Revisar faltas de stock','Pedido 24|Tres unidades de A2|Solo quedan dos|Consultar plazo de reposición'],
+[/presupuesto|lead|comercial|crm/,'Seguimiento comercial','Registrar la consulta','Identificar servicio y contacto','Crear una oportunidad y programar seguimiento','Validar la oferta antes de enviarla','Consulta web|Servicio de diseño|Seguimiento en 48 h|Propuesta pendiente de aprobación'],
+[/informe|reporte|excel|hoja|csv/,'Informes y hojas de cálculo','Importar las tablas de origen','Unificar columnas y formatos','Calcular indicadores y generar el informe','Validar anomalías antes de compartir','Ventas de dos tiendas|Fechas normalizadas|120 € + 90 € = 210 €|Revisar caída de ventas'],
+[/correo|mail|whats|mensaje|consulta/,'Mensajes y atención al cliente','Recibir el mensaje','Clasificar la intención','Preparar una respuesta con información aprobada','Validar el borrador y resolver excepciones','Mensaje entrante|Pregunta sobre horario|Borrador con horario comercial|Pendiente de envío manual'],
+[/$/,'Otro proceso','Definir qué inicia la tarea','Separar datos obligatorios y opcionales','Aplicar una regla sencilla y registrar el resultado','Revisar casos sin una regla clara','Formulario recibido|Falta un campo obligatorio|Registro marcado como incompleto|Solicitar el dato que falta']];
+cases.forEach(c=>kind.add(new Option(c[1])));
+const toolsList=['Comprueba si la herramienta permite exportar datos.','Usa una tabla de Excel con encabezados fijos y una clave única.','Comprueba el acceso a la API oficial de WhatsApp Business y sus tarifas.','Crea una carpeta de prueba y filtra por remitente o asunto.','Comprueba los permisos del CRM y evita crear fichas duplicadas.','Prueba en un calendario separado y comprueba la zona horaria.'];
+function clean(){return task.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+task.oninput=()=>{count.textContent=task.value.length+' / 800';task.setCustomValidity('')};
+[['Clínica','Confirmar citas','Cada mañana confirmo por WhatsApp las citas de la clínica y actualizo la agenda.',12,4],['Asesoría','Registrar facturas','Descargo facturas del correo y copio los importes en Excel.',8,6],['Tienda','Controlar el stock','Reviso pedidos de la tienda y compruebo el stock en Excel.',20,3]].forEach(([name,label,t,n,m])=>{
+let b=document.createElement('button');b.className='example';b.innerHTML='<i>→</i>'+name+'<small>'+label+'</small>';b.onclick=()=>{task.value=t;task.oninput();times.value=n;mins.value=m;period.selectedIndex=0;task.focus()};examples.append(b)});
+let timer;
+function show(page){clearInterval(timer);play.disabled=false;message.hidden=true;for(let s of [first,second,report])s.hidden=s!==page;scrollTo(0,0)}
+start.onsubmit=e=>{e.preventDefault();if(task.value.trim().length<8){task.setCustomValidity('Describe la tarea con al menos 8 caracteres.');task.reportValidity();return}
+kind.selectedIndex=cases.findIndex(c=>c[0].test(clean()));tool.selectedIndex=[/excel/,/whats/,/correo|mail/,/crm/,/agenda/].findIndex(r=>r.test(clean()))+1;show(second)};
+const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
+const eur=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:'always'})+' €';
+let hours;
+fraction.oninput=()=>{let h=hours*fraction.value/100;current.textContent=fmt(hours)+' h';saved.textContent=fmt(h)+' h';$('value').textContent=eur(h*rate.value*12);pct.textContent=fraction.value+' %';math.textContent=people.value+' persona(s) × '+times.value+' veces × '+mins.value+' min · '+period.selectedOptions[0].text+' · '+rate.value+' €/h. Valor mensual de las horas recuperadas: '+eur(h*rate.value)+'.';message.hidden=true};
+function flow(active=-1){
+const c=cases[kind.selectedIndex];steps.replaceChildren();
+c.slice(2,6).forEach((t,i)=>{let d=document.createElement('div');d.className='step'+(i===active?' active':'');let tag=['Entrada', [4,6].includes(kind.selectedIndex)?'Reglas':'IA opcional para texto libre','Automático','Persona'][i];d.textContent=t+' · ';let s=document.createElement('small');s.textContent=tag;d.append(s);if(i<=active){let note=document.createElement('div');note.className='tag';note.textContent=c[6].split('|')[i];d.append(note)}steps.append(d)})}
+second.onsubmit=e=>{e.preventDefault();hours=times.value*mins.value*period.value*people.value/60;if(hours/people.value>744){warning.textContent='Las horas superan un mes completo por persona. Revisa la frecuencia y los minutos.';return}warning.textContent='';titleText.textContent=kind.value+' · '+tool.value;desc.textContent=task.value;fraction.oninput();flow();tip.textContent=toolsList[tool.selectedIndex];pilot.textContent=(hours<3?'Por el bajo volumen, empieza con una plantilla sencilla. ':'Antes de invertir, prueba el flujo con diez casos ficticios. ')+'Mide el tiempo que queda de revisión y ajusta el porcentaje con tus resultados.';show(report)};
+play.onclick=()=>{play.disabled=true;let i=0;flow(i);timer=setInterval(()=>{flow(++i);if(i===3){clearInterval(timer);play.disabled=false}},1100)};
+contact.onclick=()=>{message.hidden=false;draft.value='Hola Miguel, me gustaría valorar la automatización de '+titleText.textContent+'. Actualmente dedicamos '+current.textContent+' al mes. ¿Podemos revisar la viabilidad?';draft.focus()};
+send.onclick=()=>window.open('https://wa.me/34626356949?text='+encodeURIComponent(draft.value),'_blank','noopener,noreferrer');
+
+</script></html>

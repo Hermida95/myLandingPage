@@ -30,6 +30,8 @@ SITE = 'https://hermidadev.com'   # cámbialo aquí si pasas a dominio propio
 ROOT = Path(__file__).resolve().parent.parent
 URLS = {'es': f'{SITE}/', 'en': f'{SITE}/en'}
 CV_URL = f'{SITE}/cv'
+# Páginas sueltas en un solo idioma (sin hreflang) que también van al sitemap.
+EXTRA_URLS = [CV_URL, f'{SITE}/diagnostico']
 SAME_AS = [
     'https://github.com/Hermida95',
     'https://www.linkedin.com/in/miguel-garcía-hermida-796b67180/',
@@ -235,7 +237,7 @@ def sitemap(lastmod):
     alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in URLS.items())
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{URLS["es"]}"/>'
     urls = ''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{lastmod}</lastmod>{alts}\n  </url>' for u in URLS.values())
-    urls += f'\n  <url>\n    <loc>{CV_URL}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>'
+    urls += ''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>' for u in EXTRA_URLS)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
             '        xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '\n</urlset>\n')

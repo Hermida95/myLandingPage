@@ -159,6 +159,8 @@ const translations = {
     "auto.result": "Invoices in your spreadsheet without typing a thing",
     "auto.replay": "Watch again",
     "auto.note": "Example with fictitious data, based on an invoice-reading agent I've built.",
+    "auto.lab.text": "What about your business? Describe a task and see in two minutes how many hours a month you could win back (tool in Spanish).",
+    "auto.lab.cta": "Analyse my process for free",
     "svc.eyebrow": "Services",
     "svc.title": "What I can do for your business.",
     "svc.cred": "I work directly with companies and also as support for <strong>consultancies</strong>: AI training for their clients, automations and custom development. I'm a software developer and led teams before that, so I understand business, not just code.",
