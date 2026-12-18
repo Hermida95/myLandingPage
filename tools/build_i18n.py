@@ -241,6 +241,21 @@ def sitemap(lastmod):
             '        xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '\n</urlset>\n')
 
 
+# ---------- Versionado de CSS/JS (cache busting) ----------
+
+OTHER_PAGES = ('cv.html', 'legal.html', 'legal-en.html', '404.html')
+VERSIONED = ('style.css', 'script.js', 'js/proceso.js')
+
+
+def bust_assets(text):
+    import hashlib
+    for asset in VERSIONED:
+        digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:8]
+        text = re.sub(r'((?:src|href)="/?' + re.escape(asset) + r')(?:\?v=[0-9a-f]+)?"',
+                      lambda m: f'{m.group(1)}?v={digest}"', text)
+    return text
+
+
 # ---------- Programa ----------
 
 def build():
@@ -268,6 +283,13 @@ def build():
         '<head>', '<head>\n    <!-- GENERADO por tools/build_i18n.py a partir de index.html: no lo edites a mano. -->', 1)
 
     files = {'index.html': out['es'], 'en.html': out['en']}
+    # 4. Versión (?v=hash) en CSS/JS de todas las páginas: sin ella, la caché
+    #    (4 h en Cloudflare/navegador) sirve el CSS viejo con el HTML nuevo.
+    for name in OTHER_PAGES:
+        if (ROOT / name).exists():
+            files[name] = (ROOT / name).read_text(encoding='utf-8')
+    for name in list(files):
+        files[name] = bust_assets(files[name])
     # El sitemap solo cambia de fecha si cambia el contenido.
     import datetime
     old_sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8') if (ROOT / 'sitemap.xml').exists() else ''
@@ -286,7 +308,7 @@ def main():
         if stale:
             print('Desactualizado: ' + ', '.join(stale) + '. Ejecuta: python3 tools/build_i18n.py')
             sys.exit(1)
-        print('OK: index.html, en.html y sitemap.xml al día.')
+        print('OK: páginas y sitemap.xml al día.')
         return
     for n in stale:
         (ROOT / n).write_text(files[n], encoding='utf-8')
