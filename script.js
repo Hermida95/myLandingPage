@@ -792,3 +792,48 @@ function initTrainingFact() {
   });
 }
 document.addEventListener('DOMContentLoaded', initTrainingFact);
+
+
+/* Carrusel de logos en "Han confiado en mí" (#confianza).
+ * 1) Iguala el peso visual: alto = BASE / raíz(ancho/alto), así un logo muy
+ *    apaisado no parece enorme ni uno casi cuadrado diminuto.
+ * 2) Repite los logos hasta llenar el ancho y duplica ese bloque: la
+ *    animación CSS mueve la cinta un 50 % y empalma sin salto.
+ * Con prefers-reduced-motion se quedan quietos y centrados. */
+function initLogoMarquee() {
+  const marquee = document.querySelector('.logo-marquee');
+  const track = marquee && marquee.querySelector('.logo-track');
+  if (!track) return;
+  const BASE = 80; // px; súbelo o bájalo para cambiar el tamaño de todos
+  const originals = [...track.children];
+  originals.forEach((li) => {
+    const img = li.querySelector('img');
+    const w = Number(img.getAttribute('width'));
+    const h = Number(img.getAttribute('height'));
+    if (!w || !h) return;
+    const height = Math.round(Math.min(56, Math.max(28, BASE / Math.sqrt(w / h))));
+    img.style.height = height + 'px';
+    img.style.width = Math.round(height * w / h) + 'px';
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    marquee.classList.add('is-static');
+    return;
+  }
+  const clone = (li) => {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelector('img').alt = '';
+    return c;
+  };
+  // Bloque que cubra al menos el ancho del contenedor
+  const minWidth = marquee.clientWidth;
+  let guard = 0;
+  while (track.scrollWidth < minWidth && guard++ < 10) {
+    originals.forEach((li) => track.appendChild(clone(li)));
+  }
+  const blockWidth = track.scrollWidth;
+  [...track.children].forEach((li) => track.appendChild(clone(li)));
+  track.style.setProperty('--marquee-duration', Math.round(blockWidth / 40) + 's');
+  marquee.classList.add('is-running');
+}
+document.addEventListener('DOMContentLoaded', initLogoMarquee);

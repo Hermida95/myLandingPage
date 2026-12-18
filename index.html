@@ -306,13 +306,23 @@
         </section>
 
 <!-- =========================================================
-     PRUEBA SOCIAL (ES / EN, textos EN en script.js: trust.*). Solo texto, sin logos.
-     Para pasar a logos: sustituye el contenido de .trust-mark
-     de cada <li> por un <img> y, si quieres, quita el texto.
+     PRUEBA SOCIAL (ES / EN, textos EN en script.js: trust.*). Carrusel de logos + lista de texto.
      ========================================================= -->
         <section id="confianza" class="trust">
             <div class="container">
                 <h2 class="trust-title" data-i18n="trust.title">Han confiado en mí<span class="dot">.</span></h2>
+                <!-- Carrusel de logos. Para añadir uno: PNG con fondo transparente
+                     (o SVG) en img/clientes/ y un <li> más aquí. El tamaño se
+                     iguala solo (script.js, initLogoMarquee) y la lista se
+                     duplica sola para que la cinta no tenga huecos. -->
+                <div class="logo-marquee">
+                    <ul class="logo-track">
+                        <li><img src="img/clientes/centro-atlantico.png" alt="Centro Atlántico" width="235" height="48" loading="lazy" decoding="async"></li>
+                        <li><img src="img/clientes/pegadas-eternas.png" alt="Pegadas Eternas" width="127" height="40" loading="lazy" decoding="async"></li>
+                        <li><img src="img/clientes/netdriver.png" alt="NetDriver" width="234" height="65" loading="lazy" decoding="async"></li>
+                        <li><img src="img/clientes/clinica-carmelo.png" alt="Clínica Carmelo" width="144" height="47" loading="lazy" decoding="async"></li>
+                    </ul>
+                </div>
                 <ul class="trust-list">
                     <li class="trust-item">
                         <span class="trust-mark" aria-hidden="true"><i class="fas fa-handshake"></i></span>
