@@ -1,5 +1,7 @@
 /* Inter (variable, pesos 400-800) servida desde este dominio en vez de Google Fonts,
-   para no enviar la IP de los visitantes a terceros. Ficheros de fonts.gstatic.com (v21). */
+   para no enviar la IP de los visitantes a terceros. Ficheros de fonts.gstatic.com (v21).
+   Licencia: SIL Open Font License 1.1, texto completo en vendor/inter/OFL.txt.
+   Los contornos del logo animado (splash "MGH Signature") también proceden de Inter 800. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;

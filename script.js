@@ -839,3 +839,23 @@ function initLogoMarquee() {
   marquee.classList.add('is-running');
 }
 document.addEventListener('DOMContentLoaded', initLogoMarquee);
+
+/* ---------- MGH Signature: destino del splash ----------
+   El logo animado (div.intro-splash, estilos al final de style.css) termina
+   acoplándose al logo de la cabecera. Aquí se calcula ese destino
+   (--mx/--my desplazamiento, --ms escala) y se recalcula al cargar la fuente
+   y al cambiar el tamaño de la ventana. Solo con html.intro-play.
+   El centro se mide con clientWidth/clientHeight (sin barra de scroll), que
+   es lo que ocupa el splash fijo; con innerWidth el logo llegaba desplazado
+   media barra (~7 px) en navegadores con barras de scroll clásicas. */
+(()=>{if(!document.documentElement.classList.contains("intro-play"))return;
+function mghTarget(){
+ const mark=document.querySelector('.navbar .logo'), art=document.querySelector('.mgh-art');
+ if(!mark||!art)return;
+ const b=mark.getBoundingClientRect(), vp=document.documentElement;
+ art.style.setProperty('--mx',b.left+b.width/2-vp.clientWidth/2+'px');
+ art.style.setProperty('--my',b.top+b.height/2-vp.clientHeight/2+'px');
+ art.style.setProperty('--ms',b.width*364/(270*art.clientWidth||1));
+}
+mghTarget(); document.fonts.ready.then(mghTarget);window.addEventListener('resize',mghTarget);
+})();
